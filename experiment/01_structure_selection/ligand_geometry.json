@@ -1,15 +1,15 @@
 {
   "A": {
-    "atom_count": 21,
+    "atom_count": 28,
     "box_center": [
-      -17.197857142857146,
-      -42.37609523809524,
-      25.582333333333334
+      89.03342857142857,
+      85.16553571428571,
+      -4.8539642857142855
     ],
     "box_size": [
-      17.502000000000002,
-      12.277000000000001,
-      13.483999999999998
+      15.123000000000005,
+      19.528000000000006,
+      18.481
     ],
     "pocket_residues": [
       {
@@ -26,9 +26,39 @@
       },
       {
         "chain": "A",
+        "residue_number": 86,
+        "insertion_code": "?",
+        "residue": "TRP"
+      },
+      {
+        "chain": "A",
+        "residue_number": 120,
+        "insertion_code": "?",
+        "residue": "GLY"
+      },
+      {
+        "chain": "A",
+        "residue_number": 121,
+        "insertion_code": "?",
+        "residue": "GLY"
+      },
+      {
+        "chain": "A",
         "residue_number": 124,
         "insertion_code": "?",
         "residue": "TYR"
+      },
+      {
+        "chain": "A",
+        "residue_number": 202,
+        "insertion_code": "?",
+        "residue": "GLU"
+      },
+      {
+        "chain": "A",
+        "residue_number": 203,
+        "insertion_code": "?",
+        "residue": "SER"
       },
       {
         "chain": "A",
@@ -56,12 +86,6 @@
       },
       {
         "chain": "A",
-        "residue_number": 296,
-        "insertion_code": "?",
-        "residue": "ARG"
-      },
-      {
-        "chain": "A",
         "residue_number": 297,
         "insertion_code": "?",
         "residue": "PHE"
@@ -83,23 +107,35 @@
         "residue_number": 341,
         "insertion_code": "?",
         "residue": "TYR"
+      },
+      {
+        "chain": "A",
+        "residue_number": 447,
+        "insertion_code": "?",
+        "residue": "HIS"
+      },
+      {
+        "chain": "A",
+        "residue_number": 448,
+        "insertion_code": "?",
+        "residue": "GLY"
       }
     ],
     "centroid_distance_to_other_chains": {
-      "B": 57.94917148533476
+      "B": 24.49618206541354
     }
   },
   "B": {
-    "atom_count": 21,
+    "atom_count": 28,
     "box_center": [
-      12.112619047619049,
-      -52.56361904761905,
-      -23.358619047619047
+      94.58342857142857,
+      94.72403571428572,
+      17.006857142857143
     ],
     "box_size": [
-      13.225,
-      16.859,
-      14.192
+      20.519999999999996,
+      13.780000000000001,
+      18.762
     ],
     "pocket_residues": [
       {
@@ -116,9 +152,39 @@
       },
       {
         "chain": "B",
+        "residue_number": 86,
+        "insertion_code": "?",
+        "residue": "TRP"
+      },
+      {
+        "chain": "B",
+        "residue_number": 120,
+        "insertion_code": "?",
+        "residue": "GLY"
+      },
+      {
+        "chain": "B",
+        "residue_number": 121,
+        "insertion_code": "?",
+        "residue": "GLY"
+      },
+      {
+        "chain": "B",
         "residue_number": 124,
         "insertion_code": "?",
         "residue": "TYR"
+      },
+      {
+        "chain": "B",
+        "residue_number": 202,
+        "insertion_code": "?",
+        "residue": "GLU"
+      },
+      {
+        "chain": "B",
+        "residue_number": 203,
+        "insertion_code": "?",
+        "residue": "SER"
       },
       {
         "chain": "B",
@@ -146,12 +212,6 @@
       },
       {
         "chain": "B",
-        "residue_number": 296,
-        "insertion_code": "?",
-        "residue": "ARG"
-      },
-      {
-        "chain": "B",
         "residue_number": 297,
         "insertion_code": "?",
         "residue": "PHE"
@@ -173,10 +233,22 @@
         "residue_number": 341,
         "insertion_code": "?",
         "residue": "TYR"
+      },
+      {
+        "chain": "B",
+        "residue_number": 447,
+        "insertion_code": "?",
+        "residue": "HIS"
+      },
+      {
+        "chain": "B",
+        "residue_number": 448,
+        "insertion_code": "?",
+        "residue": "GLY"
       }
     ],
     "centroid_distance_to_other_chains": {
-      "A": 57.94917148533476
+      "A": 24.49618206541354
     }
   }
 }

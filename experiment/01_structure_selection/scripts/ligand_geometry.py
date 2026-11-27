@@ -51,6 +51,12 @@ def calculate(pdb, comp):
     return result
 
 if __name__=='__main__':
-    out=calculate('4M0E','1YL')
-    (ROOT/'ligand_geometry.json').write_text(json.dumps(out,indent=2)+'\n')
+    import argparse
+    ap=argparse.ArgumentParser()
+    ap.add_argument('--pdb',default='6O4W')
+    ap.add_argument('--ligand',default='E20')
+    ap.add_argument('--output',default='ligand_geometry.json')
+    args=ap.parse_args()
+    out=calculate(args.pdb,args.ligand)
+    (ROOT/args.output).write_text(json.dumps(out,indent=2)+'\n')
     print(json.dumps(out,indent=2))

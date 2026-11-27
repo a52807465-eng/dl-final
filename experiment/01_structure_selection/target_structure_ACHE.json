@@ -1,82 +1,116 @@
 {
   "uniprot_acc": "P22303",
-  "pdb_id": "4M0E",
-  "resolution": 2.0,
+  "pdb_id": "6O4W",
+  "resolution": 2.35,
   "method": "X-ray diffraction",
   "organism": "Homo sapiens",
   "sequence_status": "engineered",
   "sequence_differences": [
     {
-      "type": "deletion/truncation",
-      "pdb_entity": "1",
+      "type": "expression_tag/insertion",
+      "residues": "GPL",
+      "entity_sequence_positions": [
+        1,
+        2,
+        3
+      ],
+      "pdb_auth_residue_numbers": [
+        -2,
+        -1,
+        0
+      ],
       "chain_ids": [
         "A",
         "B"
       ],
-      "pdb_seq_length": 542,
-      "uniprot_positions_absent": [
-        {
-          "start": 1,
-          "end": 32
-        },
-        {
-          "start": 575,
-          "end": 614
-        }
+      "struct_ref_seq_dif_details": "expression tag",
+      "disease_related": false,
+      "polymorphism": false,
+      "classification": "expression tag for recombinant protein"
+    },
+    {
+      "type": "N-terminal truncation",
+      "uniprot_positions_absent": {
+        "start": 1,
+        "end": 31
+      },
+      "chain_ids": [
+        "A",
+        "B"
       ],
-      "classification": "expression/crystallization construct truncation; no point mutation, insertion, or disease variant found.",
-      "evidence": "Entity sequence is an exact contiguous match to UniProt P22303 positions 33-574; struct_ref_seq_dif category has no records."
+      "classification": "expression/crystallization construct; reference alignment begins at UniProt 32",
+      "disease_related": false,
+      "polymorphism": false
+    },
+    {
+      "type": "C-terminal truncation",
+      "uniprot_positions_absent": {
+        "start": 579,
+        "end": 614
+      },
+      "chain_ids": [
+        "A",
+        "B"
+      ],
+      "classification": "expression/crystallization construct; reference alignment ends at UniProt 578",
+      "disease_related": false,
+      "polymorphism": false
     }
   ],
-  "subtype_assessment": "LOAD의 증상 완화용 표적에는 병적 변이체가 아닌 사람 ACHE 서열이 적절하다. 4M0E는 병적 변이는 없지만 촉매 도메인 발현 절단체이므로 wild type이 아니라 engineered로 분류한다.",
-  "ligand_id": "1YL",
-  "ligand_name": "Dihydrotanshinone I",
-  "ligand_smiles": "Cc1cccc2c1ccc3c2C(=O)C(=O)C4=C3OC[C@@H]4C",
+  "subtype_assessment": "LOAD 증상 완화 표적에는 병적 변이가 없는 사람 ACHE 서열이 적절하다. 6O4W에는 GPL 발현 태그와 촉매 도메인 절단이 있으므로 wild type이 아닌 engineered 구조다.",
+  "ligand_id": "E20",
+  "ligand_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL)METHYL]PIPERIDINE",
+  "ligand_smiles": "COc1cc2c(cc1OC)C(=O)[C@@H](C2)CC3CCN(CC3)Cc4ccccc4",
   "reference_drug_comparison": {
     "reference": "donepezil",
-    "reference_pdb_component": "E20",
     "reference_smiles": "COC1=C(C=C2C(=C1)CC(C2=O)CC3CCN(CC3)CC4=CC=CC=C4)OC",
-    "reference_iupac_name": "2-[(1-benzylpiperidin-4-yl)methyl]-5,6-dimethoxy-2,3-dihydroinden-1-one",
-    "e20_smiles": "COc1cc2c(cc1OC)C(=O)[C@@H](C2)CC3CCN(CC3)Cc4ccccc4",
-    "same_compound": false,
-    "comparison": "PubChem donepezil is C24H29NO3 (CID 3152); RCSB E20 is donepezil. PDB 1YL is C18H14O3 with a different stereochemical SMILES and formula; it is not donepezil. Exact donepezil complex 4EY7 is retained as the cross-validation alternative."
+    "pdb_component": "E20",
+    "pdb_component_smiles": "COc1cc2c(cc1OC)C(=O)[C@@H](C2)CC3CCN(CC3)Cc4ccccc4",
+    "same_compound": true,
+    "comparison": "The selected E20 component name and structure match donepezil; PubChem donepezil and RCSB E20 are both C24H29NO3. The cached 1YL ligand from previous selection 4M0E is C18H14O3 and is a different AChE inhibitor."
   },
-  "chain_used": "A; same ligand is present in chains A and B. Chain A is the geometry reference; chain B is reported in ligand_geometry.json.",
+  "chain_used": "A; E20 is present in chains A and B. Chain A is used for box and pocket calculations; chain B coordinates are recorded in ligand_geometry.json.",
   "box_center": {
-    "x": -17.198,
-    "y": -42.376,
-    "z": 25.582
+    "x": 89.033,
+    "y": 85.166,
+    "z": -4.854
   },
   "box_size": {
-    "x": 17.502,
-    "y": 12.277,
-    "z": 13.484
+    "x": 15.123,
+    "y": 19.528,
+    "z": 18.481
   },
   "pocket_residues": [
     "TYR:72",
     "ASP:74",
+    "TRP:86",
+    "GLY:120",
+    "GLY:121",
     "TYR:124",
+    "GLU:202",
+    "SER:203",
     "TRP:286",
     "SER:293",
     "VAL:294",
     "PHE:295",
-    "ARG:296",
     "PHE:297",
     "TYR:337",
     "PHE:338",
-    "TYR:341"
+    "TYR:341",
+    "HIS:447",
+    "GLY:448"
   ],
   "alternative_pdb_id": "4EY7",
   "funnel_log": [
     {
       "stage": "UniProt DR PDB starting set",
       "count": 79,
-      "note": "Entire accession cross-reference list processed; all were collected before filtering."
+      "note": "Cached full UniProt cross-reference list; no new lookup."
     },
     {
       "stage": "RCSB Search API cross-check",
       "count": 80,
-      "note": "Search returned 80; RCSB-only 13CO, 13CP; UniProt-DR-only 5FOQ. Starting funnel remains the requested UniProt DR list of 79."
+      "note": "Cached result: RCSB-only 13CO and 13CP; UniProt-DR-only 5FOQ."
     },
     {
       "stage": "2-1 Homo sapiens",
@@ -88,9 +122,8 @@
       ]
     },
     {
-      "stage": "2-2 donepezil or reversible AChE inhibitor co-crystal",
+      "stage": "2-2 donepezil or same-mechanism reversible AChE inhibitor",
       "count": 15,
-      "excluded_from_prior": 62,
       "passing_ids": [
         "4BDT",
         "4EY6",
@@ -108,38 +141,85 @@
         "7E3H",
         "8AEV"
       ],
-      "note": "Ligand identity/classification from RCSB nonpolymer entity records; additives, apo structures, oxime reactivators, and covalent nerve-agent adducts excluded."
+      "note": "Reused the cached ligand/entity classification."
     },
     {
       "stage": "2-3 no missing pocket residues",
       "count": 15,
-      "note": "All 15 qualifying CIFs were coordinate-parsed. In each, every residue within 4.5 Å of co-crystal ligand heavy atoms is modeled, and none overlaps a CIF unobserved-polymer-residue record."
+      "note": "Reused eligible_cif_audit.json; ligand-contact residues in all 15 CIFs are modeled."
     },
     {
       "stage": "2-4 X-ray diffraction",
       "count": 15,
-      "note": "All 15 listed eligible records are X-ray entries."
+      "note": "All 15 eligible candidates are X-ray entries."
     },
     {
-      "stage": "2-5/2-6/2-7 rank",
+      "stage": "2-5 reference drug itself prioritized",
+      "count": 3,
+      "passing_ids": [
+        "4EY7",
+        "6O4W",
+        "7E3H"
+      ],
+      "note": "All three contain the exact E20/donepezil component; all other 12 eligible structures rank below this tier regardless of resolution."
+    },
+    {
+      "stage": "2-6 best resolution within exact-reference tier",
       "count": 1,
-      "selected": "4M0E",
-      "note": "2.00 Å, R-free 0.1961; better resolution than exact-donepezil alternative 4EY7 (2.3509 Å, R-free 0.2115)."
+      "selected": "6O4W",
+      "note": "6O4W 2.35 Å; 4EY7 2.3509 Å; 7E3H 2.45 Å. 2-7 is not needed to break the resolution ranking."
     }
   ],
-  "rejected_higher_resolution": [],
+  "rejected_higher_resolution": [
+    {
+      "pdb_id": "4M0E",
+      "resolution": 2.0,
+      "ligand_id": "1YL",
+      "failed_required_condition": null,
+      "rejected_at": "2-5 ranking",
+      "reason": "Passes mandatory conditions and is higher resolution, but 1YL is a different AChE inhibitor. Exact donepezil E20 structures rank above it under revised 2-5."
+    },
+    {
+      "pdb_id": "6NTO",
+      "resolution": 2.052,
+      "ligand_id": "L2Y",
+      "failed_required_condition": "2-2",
+      "reason": "Covalent A-230 nerve-agent adduct; not donepezil or the specified reversible AChE-inhibitor mechanism."
+    },
+    {
+      "pdb_id": "6O69",
+      "resolution": 2.081,
+      "ligand_id": null,
+      "failed_required_condition": "2-2",
+      "reason": "Apo structure with no pharmacologically active co-crystal ligand."
+    },
+    {
+      "pdb_id": "5HF5",
+      "resolution": 2.152,
+      "ligand_id": "DEP",
+      "failed_required_condition": "2-2",
+      "reason": "Covalent organophosphate reaction-product complex; DEP is 138 Da and not a donepezil-like reversible inhibitor."
+    },
+    {
+      "pdb_id": "4EY4",
+      "resolution": 2.156,
+      "ligand_id": null,
+      "failed_required_condition": "2-2",
+      "reason": "Apo structure; PE8 is a crystallization additive, not an active-site drug ligand."
+    }
+  ],
   "higher_resolution_check": {
-    "result": "No rejected structure has resolution better than selected 4M0E (2.00 Å). The closest rejected high-resolution entries are 6NTO (2.052 Å; 2-2), 6O69 (2.081 Å; 2-2), and 4EY4 (2.156 Å; 2-2); these are all lower resolution than 4M0E. The required three better-than-selected examples do not exist in the retrieved candidate set."
+    "result": "Five higher-resolution structures are reported above. 4M0E is retained because it passes mandatory conditions but loses at the revised 2-5 ligand-preference rank; the others fail 2-2."
   },
   "comparison_table": [
     {
-      "pdb_id": "4M0E",
-      "resolution_A": 2.0,
-      "r_free": 0.1961,
+      "pdb_id": "6O4W",
+      "resolution_A": 2.35,
+      "r_free": 0.212,
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
-      "ligand": "1YL / Dihydrotanshinone I",
-      "decision": "Selected; qualifying AChE inhibitor, best resolution among eligible structures; pocket residues modeled."
+      "ligand": "E20 / Donepezil",
+      "decision": "Selected; exact reference drug and best resolution among exact-drug complexes."
     },
     {
       "pdb_id": "4EY7",
@@ -148,25 +228,25 @@
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
       "ligand": "E20 / Donepezil",
-      "decision": "Alternative; exact reference drug, lower resolution than selected."
+      "decision": "Alternative; exact reference drug, 0.0009 Å lower resolution; lower R-free does not break the higher-priority resolution ranking."
     },
     {
-      "pdb_id": "4EY4",
-      "resolution_A": 2.156,
-      "r_free": 0.2198,
+      "pdb_id": "7E3H",
+      "resolution_A": 2.45,
+      "r_free": 0.2242,
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
-      "ligand": "none (apo; PE8 is a crystallization additive)",
-      "decision": "Rejected at 2-2: no pharmacologically active co-crystal ligand."
+      "ligand": "E20 / Donepezil",
+      "decision": "Exact-reference tier; lower resolution than selected."
     },
     {
-      "pdb_id": "6O69",
-      "resolution_A": 2.081,
-      "r_free": 0.2215,
+      "pdb_id": "4M0E",
+      "resolution_A": 2.0,
+      "r_free": 0.1961,
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
-      "ligand": "none",
-      "decision": "Rejected at 2-2: apo; title and polymer sequence indicate L380R/F535K engineered mutant."
+      "ligand": "1YL / Dihydrotanshinone I",
+      "decision": "Higher resolution but ranked below exact donepezil complexes at 2-5."
     },
     {
       "pdb_id": "6NTO",
@@ -174,8 +254,17 @@
       "r_free": 0.197,
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
-      "ligand": "L2Y / covalent A-230 adduct (194 Da)",
-      "decision": "Rejected at 2-2: covalent nerve-agent adduct is not a reversible symptomatic AChE inhibitor or donepezil-like ligand."
+      "ligand": "L2Y / covalent A-230 adduct",
+      "decision": "Rejected at 2-2."
+    },
+    {
+      "pdb_id": "6O69",
+      "resolution_A": 2.081,
+      "r_free": 0.2215,
+      "method": "X-ray diffraction",
+      "organism": "Homo sapiens",
+      "ligand": "none (apo; L380R/F535K mutant)",
+      "decision": "Rejected at 2-2."
     },
     {
       "pdb_id": "5HF5",
@@ -183,48 +272,57 @@
       "r_free": null,
       "method": "X-ray diffraction",
       "organism": "Homo sapiens",
-      "ligand": "DEP / diethyl phosphonate (138 Da; reaction product), plus PE8",
-      "decision": "Rejected at 2-2: covalent organophosphate reaction product is not a donepezil-like inhibitor."
+      "ligand": "DEP / diethyl phosphonate reaction product",
+      "decision": "Rejected at 2-2."
+    },
+    {
+      "pdb_id": "4EY4",
+      "resolution_A": 2.156,
+      "r_free": 0.2198,
+      "method": "X-ray diffraction",
+      "organism": "Homo sapiens",
+      "ligand": "none (apo)",
+      "decision": "Rejected at 2-2."
     }
   ],
   "pocket_missing_residue_check": {
-    "method": "For all 15 2-2 candidates, parsed CIF ligand heavy atoms, computed protein residues within 4.5 Å, and compared those residues with _pdbx_unobs_or_zero_occ_residues.",
-    "result": "No unresolved polymer residue overlaps any ligand-contact residue. In selected 4M0E, there are 15 unobserved polymer residues elsewhere in the dimer."
+    "method": "Reused 6O4W CIF and eligible_cif_audit.json; compare ligand-contact residues within 4.5 Å against unobserved-polymer-residue records.",
+    "result": "No unresolved residue overlaps the E20 contact shell in chains A or B."
   },
   "chain_comparison": {
     "chain_A_center": [
-      -17.197857142857146,
-      -42.37609523809524,
-      25.582333333333334
+      89.03342857142857,
+      85.16553571428571,
+      -4.8539642857142855
     ],
     "chain_B_center": [
-      12.112619047619049,
-      -52.56361904761905,
-      -23.358619047619047
+      94.58342857142857,
+      94.72403571428572,
+      17.006857142857143
     ],
-    "centroid_distance_A": 57.949,
-    "note": "The ligand copies occupy separate crystallographic sites; coordinate frames are the same deposited unit cell."
+    "centroid_distance_A": 24.496,
+    "note": "Both E20 copies are in the deposited coordinate frame; chain A defines the box."
   },
   "source_urls": {
     "uniprot_record": "https://rest.uniprot.org/uniprotkb/P22303.txt",
     "rcsb_search": "https://search.rcsb.org/rcsbsearch/v2/query",
-    "candidate_entry_template": "https://data.rcsb.org/rest/v1/core/entry/{PDB_ID}",
-    "polymer_entity_template": "https://data.rcsb.org/rest/v1/core/polymer_entity/{PDB_ID}/{ENTITY_ID}",
-    "nonpolymer_entity_template": "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/{PDB_ID}/{ENTITY_ID}",
-    "selected_coordinate_file": "https://files.rcsb.org/download/4M0E.cif",
-    "selected_ligand_component": "https://data.rcsb.org/rest/v1/core/chemcomp/1YL",
-    "reference_ligand_component": "https://data.rcsb.org/rest/v1/core/chemcomp/E20",
+    "selected_entry": "https://data.rcsb.org/rest/v1/core/entry/6O4W",
+    "selected_polymer_entity": "https://data.rcsb.org/rest/v1/core/polymer_entity/6O4W/1",
+    "selected_ligand_entity": "https://data.rcsb.org/rest/v1/core/nonpolymer_entity/6O4W/3",
+    "selected_coordinate_file": "https://files.rcsb.org/download/6O4W.cif",
+    "ligand_component": "https://data.rcsb.org/rest/v1/core/chemcomp/E20",
+    "donepezil_structure": "https://pubchem.ncbi.nlm.nih.gov/compound/3152",
     "alternative_entry": "https://data.rcsb.org/rest/v1/core/entry/4EY7",
     "alternative_coordinate_file": "https://files.rcsb.org/download/4EY7.cif",
-    "donepezil_structure": "https://pubchem.ncbi.nlm.nih.gov/compound/3152"
+    "previous_selection_entry": "https://data.rcsb.org/rest/v1/core/entry/4M0E",
+    "previous_selection_coordinate_file": "https://files.rcsb.org/download/4M0E.cif"
   },
   "raw_data_directory": "raw/",
   "coordinate_script": "scripts/ligand_geometry.py",
-  "coordinate_calculation": "scripts/ligand_geometry.py",
+  "coordinate_calculation": "scripts/ligand_geometry.py --pdb 6O4W --ligand E20",
   "eligible_candidate_coordinate_audit": "eligible_cif_audit.json",
   "limitations": [
-    "R-free for rejected structures without a CIF among the comparison examples is null; core entry JSON does not expose R-free.",
-    "RCSB Search API cross-check and UniProt DR list differ by three IDs as recorded above.",
-    "The requested rejected_higher_resolution minimum cannot be met because 4M0E has the best retrieved resolution in the 79-entry UniProt DR set."
+    "All ranking and sequence evidence were read from existing raw/ files; no new network queries were made.",
+    "Resolution values distinguish 6O4W (2.35 Å) from 4EY7 (2.3509 Å); R-free is lower for 4EY7 but is subordinate to resolution under the revised order."
   ]
 }
