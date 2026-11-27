@@ -1,0 +1,182 @@
+{
+  "A": {
+    "atom_count": 21,
+    "box_center": [
+      -17.197857142857146,
+      -42.37609523809524,
+      25.582333333333334
+    ],
+    "box_size": [
+      17.502000000000002,
+      12.277000000000001,
+      13.483999999999998
+    ],
+    "pocket_residues": [
+      {
+        "chain": "A",
+        "residue_number": 72,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "A",
+        "residue_number": 74,
+        "insertion_code": "?",
+        "residue": "ASP"
+      },
+      {
+        "chain": "A",
+        "residue_number": 124,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "A",
+        "residue_number": 286,
+        "insertion_code": "?",
+        "residue": "TRP"
+      },
+      {
+        "chain": "A",
+        "residue_number": 293,
+        "insertion_code": "?",
+        "residue": "SER"
+      },
+      {
+        "chain": "A",
+        "residue_number": 294,
+        "insertion_code": "?",
+        "residue": "VAL"
+      },
+      {
+        "chain": "A",
+        "residue_number": 295,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "A",
+        "residue_number": 296,
+        "insertion_code": "?",
+        "residue": "ARG"
+      },
+      {
+        "chain": "A",
+        "residue_number": 297,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "A",
+        "residue_number": 337,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "A",
+        "residue_number": 338,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "A",
+        "residue_number": 341,
+        "insertion_code": "?",
+        "residue": "TYR"
+      }
+    ],
+    "centroid_distance_to_other_chains": {
+      "B": 57.94917148533476
+    }
+  },
+  "B": {
+    "atom_count": 21,
+    "box_center": [
+      12.112619047619049,
+      -52.56361904761905,
+      -23.358619047619047
+    ],
+    "box_size": [
+      13.225,
+      16.859,
+      14.192
+    ],
+    "pocket_residues": [
+      {
+        "chain": "B",
+        "residue_number": 72,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "B",
+        "residue_number": 74,
+        "insertion_code": "?",
+        "residue": "ASP"
+      },
+      {
+        "chain": "B",
+        "residue_number": 124,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "B",
+        "residue_number": 286,
+        "insertion_code": "?",
+        "residue": "TRP"
+      },
+      {
+        "chain": "B",
+        "residue_number": 293,
+        "insertion_code": "?",
+        "residue": "SER"
+      },
+      {
+        "chain": "B",
+        "residue_number": 294,
+        "insertion_code": "?",
+        "residue": "VAL"
+      },
+      {
+        "chain": "B",
+        "residue_number": 295,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "B",
+        "residue_number": 296,
+        "insertion_code": "?",
+        "residue": "ARG"
+      },
+      {
+        "chain": "B",
+        "residue_number": 297,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "B",
+        "residue_number": 337,
+        "insertion_code": "?",
+        "residue": "TYR"
+      },
+      {
+        "chain": "B",
+        "residue_number": 338,
+        "insertion_code": "?",
+        "residue": "PHE"
+      },
+      {
+        "chain": "B",
+        "residue_number": 341,
+        "insertion_code": "?",
+        "residue": "TYR"
+      }
+    ],
+    "centroid_distance_to_other_chains": {
+      "A": 57.94917148533476
+    }
+  }
+}
