@@ -335,5 +335,99 @@
     "terminal_rule_note": "2-8(d) was not needed. It is a non-quality termination rule; if all quality criteria tie, choose the newest deposition date and report “quality-indistinguishable, decided by termination rule”. If dates also tie, choose the lexicographically first PDB ID.",
     "redocking_plan": "Both structures are donepezil complexes; perform stage-3 redocking on both for cross-validation."
   },
-  "coordinate_script_output": "experiment/01_structure_selection/ligand_geometry_4EY7.json"
+  "coordinate_script_output": "experiment/01_structure_selection/ligand_geometry_4EY7.json",
+  "b_factor_normalization": {
+    "method": "Arithmetic mean of heavy-atom B_iso_or_equiv values from local CIF; chain A E20 ligand, chain A protein ATOM records, and chain A pocket residues within 4.5 A of E20. Ratios are ligand mean divided by corresponding mean.",
+    "structures": {
+      "4EY7": {
+        "chain": "A",
+        "ligand_id": "E20",
+        "ligand_heavy_atom_count": 28,
+        "protein_heavy_atom_count": 4169,
+        "pocket_heavy_atom_count": 178,
+        "ligand_mean_B_A2": 25.267142857142858,
+        "protein_mean_B_A2": 31.47911489565843,
+        "pocket_residue_mean_B_A2": 23.87067415730337,
+        "ligand_to_protein_mean_B_ratio": 0.8026637007074071,
+        "ligand_to_pocket_mean_B_ratio": 1.0585014353024558,
+        "pocket_residue_count": 19,
+        "pocket_residues": [
+          "ARG:296",
+          "ASP:74",
+          "GLU:202",
+          "GLY:120",
+          "GLY:121",
+          "GLY:448",
+          "HIS:447",
+          "PHE:295",
+          "PHE:297",
+          "PHE:338",
+          "SER:203",
+          "SER:293",
+          "TRP:286",
+          "TRP:86",
+          "TYR:124",
+          "TYR:337",
+          "TYR:341",
+          "TYR:72",
+          "VAL:294"
+        ]
+      },
+      "6O4W": {
+        "chain": "A",
+        "ligand_id": "E20",
+        "ligand_heavy_atom_count": 28,
+        "protein_heavy_atom_count": 4188,
+        "pocket_heavy_atom_count": 167,
+        "ligand_mean_B_A2": 35.394285714285715,
+        "protein_mean_B_A2": 40.653744030563516,
+        "pocket_residue_mean_B_A2": 29.39964071856287,
+        "ligand_to_protein_mean_B_ratio": 0.870627947272858,
+        "ligand_to_pocket_mean_B_ratio": 1.2039019814258423,
+        "pocket_residue_count": 18,
+        "pocket_residues": [
+          "ASP:74",
+          "GLU:202",
+          "GLY:120",
+          "GLY:121",
+          "GLY:448",
+          "HIS:447",
+          "PHE:295",
+          "PHE:297",
+          "PHE:338",
+          "SER:203",
+          "SER:293",
+          "TRP:286",
+          "TRP:86",
+          "TYR:124",
+          "TYR:337",
+          "TYR:341",
+          "TYR:72",
+          "VAL:294"
+        ]
+      }
+    },
+    "ranking_after_normalization": "4EY7 remains preferred: ligand/protein ratio 0.803 vs 0.871 and ligand/pocket ratio 1.059 vs 1.204; both normalized ratios remain lower for 4EY7. No rank reversal; selection unchanged."
+  },
+  "pocket_residue_set_comparison": {
+    "method": "Chain A protein residues with any heavy atom within 4.5 A of any chain A E20 heavy atom, calculated from local CIFs.",
+    "4EY7_count": 19,
+    "6O4W_count": 18,
+    "6O4W_subset_of_4EY7": true,
+    "additional_in_4EY7": [
+      "ARG:296"
+    ],
+    "additional_residue_minimum_distance_to_E20_A": 4.48675472920016,
+    "catalytic_triad_in_both": [
+      "HIS:447",
+      "SER:203",
+      "TRP:86"
+    ],
+    "anionic_site_in_both": [
+      "TRP:286",
+      "TYR:124",
+      "TYR:72"
+    ],
+    "all_required_residues_present_in_both": true
+  }
 }
