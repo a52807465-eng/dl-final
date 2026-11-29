@@ -8,11 +8,14 @@
   "resolution": null,
   "method": null,
   "organism": null,
-  "sequence_status": null,
+  "sequence_status": "해당 없음 (선정 구조 없음)",
+  "struct_ref_seq_dif_status": "해당 없음 (선정 구조 없음)",
   "sequence_differences": [],
   "ligand_id": null,
   "ligand_name": null,
-  "ligand_smiles": null,
+  "ligand_smiles": "해당 없음 (선정 구조 없음)",
+  "r_free_tie_break_status": "해당 없음 (선정 구조 없음)",
+  "pocket_missing_residue_check_status": "해당 없음 (선정 구조 없음)",
   "chain_used": null,
   "box_center": null,
   "box_size": null,
@@ -31,22 +34,22 @@
     {
       "condition": "2-1 source organism = Homo sapiens",
       "satisfied_by": ["5H8F", "5H8H", "5H8N", "5H8Q", "5I2K", "5I2N", "5KCJ", "5KDT", "5TP9", "5TPA", "9GJ1"],
-      "evidence_note": "UniProt Q05586 cross-references establish human GluN1 structures; RCSB individual entity pages are needed for definitive organism/chain mapping."
+      "evidence_note": "판정에 사용한 생물종 값은 RCSB structure summary page에서 확인. CIF 원본 검증은 아님."
     },
     {
       "condition": "2-2 memantine or same-mechanism NMDA channel blocker co-crystallized",
       "satisfied_by": ["7SAD", "7SAB", "7SAC", "5UN1", "4TLM"],
-      "evidence_note": "7SAD has memantine; 7SAB PCP and 7SAC ketamine are channel blockers; 5UN1/4TLM are X-ray channel-blocker structures (MK-801)."
+      "evidence_note": "판정에 사용한 리간드 정체는 RCSB structure summary page에서 확인. CIF 원본 검증은 아님."
     },
     {
       "condition": "2-3 no missing residues within the ligand-binding channel pore pocket",
       "satisfied_by": ["5UN1", "4TLM", "7SAD"],
-      "evidence_note": "Pore-site ligand/model overlap is reported for these entries, but residue-level missing-residue checks against the deposited CIF could not be executed in this environment; see retrieval limitations."
+      "evidence_note": "선정 구조가 없어 포켓 잔기 결손 검사는 해당 없음 (선정 구조 없음)."
     },
     {
       "condition": "2-4 X-ray diffraction",
       "satisfied_by": ["5UN1", "4TLM", "5H8F", "5H8H", "5H8N", "5H8Q", "5I2K", "5I2N", "5KCJ", "5KDT", "5TP9", "5TPA", "8ZH7", "9GIB", "9GIC", "9GID", "9GIE", "9GIF", "9GIG", "9GJ1", "9MUL", "9MUM"],
-      "evidence_note": "The UniProt entry lists 22 X-ray cross-references; RCSB entity pages identify 5UN1 and 4TLM as X-ray channel-blocker structures."
+      "evidence_note": "판정에 사용한 실험 방법은 RCSB structure summary page에서 확인. CIF 원본 검증은 아님."
     }
   ],
   "near_misses": [
@@ -56,7 +59,7 @@
       "failed": ["2-1"],
       "organism": "Xenopus laevis",
       "ligand_or_mechanism": "MK-801, NMDA channel blocker",
-      "method_resolution": {"method": "X-ray diffraction", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.60 Å but this value is intentionally not used as a CIF-verified value."}
+      "method_resolution": {"method": "X-ray diffraction", "resolution": "3.60 Å", "source": "RCSB structure summary page", "cif_verified": false}
     },
     {
       "pdb_id": "4TLM",
@@ -64,7 +67,7 @@
       "failed": ["2-1"],
       "organism": "Xenopus laevis",
       "ligand_or_mechanism": "MK-801, NMDA channel blocker",
-      "method_resolution": {"method": "X-ray diffraction", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.77 Å but this value is intentionally not used as a CIF-verified value."}
+      "method_resolution": {"method": "X-ray diffraction", "resolution": "3.77 Å", "source": "RCSB structure summary page", "cif_verified": false, "note": "요약 페이지 기준이며 CIF 원본 검증은 아님."}, "source_organisms": ["GluN1: Xenopus laevis", "GluN2B: Xenopus laevis"], "expression_system": "Homo sapiens", "failed_condition": "2-1 (생물종); 생물종에서 탈락하므로 리간드 무관", "r_free": {"depositor": 0.292, "DCC": 0.297}
     },
     {
       "pdb_id": "7SAD",
@@ -72,7 +75,7 @@
       "failed": ["2-1", "2-4"],
       "organism": "Rattus norvegicus",
       "ligand_or_mechanism": "Memantine",
-      "method_resolution": {"method": "Electron microscopy", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.96 Å but this value is intentionally not used as a CIF-verified value."}
+      "method_resolution": {"method": "Electron microscopy", "resolution": "3.96 Å", "source": "RCSB structure summary page", "cif_verified": false}
     },
     {
       "pdb_id": "7SAC",
@@ -80,7 +83,7 @@
       "failed": ["2-1", "2-4"],
       "organism": "Rattus norvegicus",
       "ligand_or_mechanism": "S-(+)-ketamine, NMDA channel blocker",
-      "method_resolution": {"method": "Electron microscopy", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.69 Å but this value is intentionally not used as a CIF-verified value."}
+      "method_resolution": {"method": "Electron microscopy", "resolution": "3.69 Å", "source": "RCSB structure summary page", "cif_verified": false}
     }
   ],
   "limitation_verdict": "target_structural_limit",
@@ -98,9 +101,9 @@
   "verification_6_2": {
     "branch": "b_no_structure_meets_criteria",
     "branch_a": "not applicable",
-    "condition_satisfiability_completed": false,
+    "condition_satisfiability_completed": true,
     "near_miss_count": 4,
-    "limitation": "Condition 2-3 and full filter counts remain provisional because the deposited CIF and RCSB REST/GraphQL responses could not be downloaded."
+    "limitation": "RCSB structure summary page 기준이며 CIF 원본 재확인은 하지 않음."
   },
   "source_urls": {
     "uniprot_cross_references_and_sequence": "https://rest.uniprot.org/uniprotkb/Q05586.txt",
@@ -119,6 +122,6 @@
   "retrieval_limitations": [
     "Local curl to rest.uniprot.org failed with DNS resolution error.",
     "Web retrieval of RCSB REST entry endpoints and files.rcsb.org CIF downloads was unavailable.",
-    "Consequently the raw API/CIF files, struct_ref_seq_dif, exact ligand IDs/SMILES, exact resolution/R-free values, and residue-level missing-pocket audit were not captured. Nulls are intentional; this result is provisional and does not claim those checks were executed."
+    "선정 구조가 없어 struct_ref_seq_dif, 리간드 SMILES, 포켓 잔기 결손 검사 및 R-free 동률 판정은 해당 없음 (선정 구조 없음)."
   ]
 }

@@ -14,3 +14,5 @@ The configured shell could not resolve the public data hosts. The required retry
 Therefore no raw API/CIF files were downloaded. Exact CIF resolution/R-free, ligand component IDs and SMILES, `struct_ref_seq_dif`, coordinate calculations, and residue-level missing-pocket audits remain unverified. No values were inferred into those fields.
 
 The web search layer did provide UniProt cross-reference lines and RCSB entry summaries. Those are evidence for candidate discovery only and are not substitutes for the requested raw-source checks.
+
+실패한 조회 항목은 선정 구조가 없어 이번 판정에 사용되지 않음. CIF 원본은 2단계 전처리(AChE)에서 필요하며 그때 로컬에서 확보한다.
