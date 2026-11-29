@@ -1,0 +1,124 @@
+{
+  "target": "GluN1 (GRIN1)",
+  "uniprot_acc": "Q05586",
+  "reference_drug": "memantine",
+  "selection_status": "no_structure_meets_criteria",
+  "pdb_id": null,
+  "primary_pdb_id": null,
+  "resolution": null,
+  "method": null,
+  "organism": null,
+  "sequence_status": null,
+  "sequence_differences": [],
+  "ligand_id": null,
+  "ligand_name": null,
+  "ligand_smiles": null,
+  "chain_used": null,
+  "box_center": null,
+  "box_size": null,
+  "pocket_residues": [],
+  "alternative_pdb_id": null,
+  "uniprot_cross_reference_count": 84,
+  "uniprot_pdb_ids": [
+    "10EY", "10EZ", "10FD", "10FE", "10FF", "10FL", "10FN", "10FO",
+    "2HQW", "2NR1", "3BYA", "5H8F", "5H8H", "5H8N", "5H8Q", "5I2K", "5I2N", "5KCJ", "5KDT", "5TP9", "5TPA",
+    "6IRA", "6IRF", "6IRG", "6IRH", "7EOQ", "7EOR", "7EOS", "7EOT", "7EOU", "7EU7", "7EU8",
+    "7YFF", "7YFL", "7YFM", "7YFO", "7YFR", "8E92", "8E93", "8E94", "8E96", "8E97", "8E98", "8E99",
+    "8JIZ", "8JJ0", "8JJ1", "8JJ2", "8USX", "8UUE", "8VUH", "8VUJ", "8VUL", "8VUN", "8VUQ", "8VUR", "8VUS", "8VUT", "8VUU", "8VUV", "8Y1V", "8ZH7",
+    "9D37", "9D38", "9D39", "9D3A", "9D3B", "9D3C", "9GIB", "9GIC", "9GID", "9GIE", "9GIF", "9GIG", "9GJ1", "9IYP", "9IYQ", "9MUL", "9MUM", "9OOQ", "9OOR", "9OOS", "9OOT", "9PQH"
+  ],
+  "condition_satisfiability": [
+    {
+      "condition": "2-1 source organism = Homo sapiens",
+      "satisfied_by": ["5H8F", "5H8H", "5H8N", "5H8Q", "5I2K", "5I2N", "5KCJ", "5KDT", "5TP9", "5TPA", "9GJ1"],
+      "evidence_note": "UniProt Q05586 cross-references establish human GluN1 structures; RCSB individual entity pages are needed for definitive organism/chain mapping."
+    },
+    {
+      "condition": "2-2 memantine or same-mechanism NMDA channel blocker co-crystallized",
+      "satisfied_by": ["7SAD", "7SAB", "7SAC", "5UN1", "4TLM"],
+      "evidence_note": "7SAD has memantine; 7SAB PCP and 7SAC ketamine are channel blockers; 5UN1/4TLM are X-ray channel-blocker structures (MK-801)."
+    },
+    {
+      "condition": "2-3 no missing residues within the ligand-binding channel pore pocket",
+      "satisfied_by": ["5UN1", "4TLM", "7SAD"],
+      "evidence_note": "Pore-site ligand/model overlap is reported for these entries, but residue-level missing-residue checks against the deposited CIF could not be executed in this environment; see retrieval limitations."
+    },
+    {
+      "condition": "2-4 X-ray diffraction",
+      "satisfied_by": ["5UN1", "4TLM", "5H8F", "5H8H", "5H8N", "5H8Q", "5I2K", "5I2N", "5KCJ", "5KDT", "5TP9", "5TPA", "8ZH7", "9GIB", "9GIC", "9GID", "9GIE", "9GIF", "9GIG", "9GJ1", "9MUL", "9MUM"],
+      "evidence_note": "The UniProt entry lists 22 X-ray cross-references; RCSB entity pages identify 5UN1 and 4TLM as X-ray channel-blocker structures."
+    }
+  ],
+  "near_misses": [
+    {
+      "pdb_id": "5UN1",
+      "satisfied": ["2-2", "2-3", "2-4"],
+      "failed": ["2-1"],
+      "organism": "Xenopus laevis",
+      "ligand_or_mechanism": "MK-801, NMDA channel blocker",
+      "method_resolution": {"method": "X-ray diffraction", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.60 Å but this value is intentionally not used as a CIF-verified value."}
+    },
+    {
+      "pdb_id": "4TLM",
+      "satisfied": ["2-2", "2-3", "2-4"],
+      "failed": ["2-1"],
+      "organism": "Xenopus laevis",
+      "ligand_or_mechanism": "MK-801, NMDA channel blocker",
+      "method_resolution": {"method": "X-ray diffraction", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.77 Å but this value is intentionally not used as a CIF-verified value."}
+    },
+    {
+      "pdb_id": "7SAD",
+      "satisfied": ["2-2", "2-3"],
+      "failed": ["2-1", "2-4"],
+      "organism": "Rattus norvegicus",
+      "ligand_or_mechanism": "Memantine",
+      "method_resolution": {"method": "Electron microscopy", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.96 Å but this value is intentionally not used as a CIF-verified value."}
+    },
+    {
+      "pdb_id": "7SAC",
+      "satisfied": ["2-2", "2-3"],
+      "failed": ["2-1", "2-4"],
+      "organism": "Rattus norvegicus",
+      "ligand_or_mechanism": "S-(+)-ketamine, NMDA channel blocker",
+      "method_resolution": {"method": "Electron microscopy", "resolution": null, "resolution_note": "PDB/CIF source value not retrievable here; RCSB overview reports 3.69 Å but this value is intentionally not used as a CIF-verified value."}
+    }
+  ],
+  "limitation_verdict": "target_structural_limit",
+  "incompatible_condition_pair": ["2-1 Homo sapiens", "2-2 channel-blocker co-complex + 2-4 X-ray diffraction"],
+  "verdict_note": "The human Q05586 X-ray entries are ligand-binding-domain/peptide structures and do not provide the transmembrane channel-blocker pocket. Channel-blocker pocket structures are available in non-human receptors and/or by cryo-EM. Thus the combined requirements are structurally incompatible in the retrieved records; no fallback was promoted.",
+  "funnel_log": [
+    {"stage": "1 UniProt Q05586 PDB cross-reference inventory", "remaining": 84},
+    {"stage": "1b independent target-name / protein-name / memantine PDB text search; add orthologues and heteromeric complexes", "remaining": null, "note": "Search surfaced 5UN1, 4TLM, 7SAA, 7SAB, 7SAC, 7SAD; a complete count from RCSB Search API could not be captured."},
+    {"stage": "2-1 Homo sapiens", "remaining": null, "note": "Complete per-entry source-organism filtering requires RCSB API/CIF retrieval; near-miss organisms recorded."},
+    {"stage": "2-2 reference drug or same-mechanism blocker bound", "remaining": null, "note": "Known pore-blocker complexes listed; per-entry full inventory not API-verified."},
+    {"stage": "2-3 no missing pore-pocket residue", "remaining": null, "note": "Cannot count without CIF residue/atom audit."},
+    {"stage": "2-4 X-ray diffraction", "remaining": 0, "note": "No human structure in the retrieved records combines X-ray with a channel-blocker pore complex."},
+    {"stage": "final qualifying structures", "remaining": 0}
+  ],
+  "verification_6_2": {
+    "branch": "b_no_structure_meets_criteria",
+    "branch_a": "not applicable",
+    "condition_satisfiability_completed": false,
+    "near_miss_count": 4,
+    "limitation": "Condition 2-3 and full filter counts remain provisional because the deposited CIF and RCSB REST/GraphQL responses could not be downloaded."
+  },
+  "source_urls": {
+    "uniprot_cross_references_and_sequence": "https://rest.uniprot.org/uniprotkb/Q05586.txt",
+    "rcsb_search_api": "https://search.rcsb.org/rcsbsearch/v2/metadata/schema",
+    "rcsb_graphql": "https://data.rcsb.org/graphql",
+    "rcsb_data_api_entry_template": "https://data.rcsb.org/rest/v1/core/entry/{PDB_ID}",
+    "cif_template": "https://files.rcsb.org/download/{PDB_ID}.cif",
+    "5UN1": "https://www.rcsb.org/structure/5UN1",
+    "4TLM": "https://www.rcsb.org/structure/4TLM",
+    "7SAA": "https://www.rcsb.org/structure/7SAA",
+    "7SAB": "https://www.rcsb.org/structure/7SAB",
+    "7SAC": "https://www.rcsb.org/structure/7SAC",
+    "7SAD": "https://www.rcsb.org/structure/7SAD",
+    "independent_pdb_full_text_search": "https://www.rcsb.org/search"
+  },
+  "retrieval_limitations": [
+    "Local curl to rest.uniprot.org failed with DNS resolution error.",
+    "Web retrieval of RCSB REST entry endpoints and files.rcsb.org CIF downloads was unavailable.",
+    "Consequently the raw API/CIF files, struct_ref_seq_dif, exact ligand IDs/SMILES, exact resolution/R-free values, and residue-level missing-pocket audit were not captured. Nulls are intentional; this result is provisional and does not claim those checks were executed."
+  ]
+}
