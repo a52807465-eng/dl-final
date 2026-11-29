@@ -24,8 +24,9 @@ def loops(path):
         n=len(keys)
         for j in range(0,len(vals)-n+1,n): yield dict(zip(keys,vals[j:j+n]))
 
-def calculate(pdb, comp):
-    cif=ROOT/'raw'/f'{pdb}.cif'; rows=list(loops(cif)); atoms=[r for r in rows if '_atom_site.Cartn_x' in r]
+def calculate(pdb, comp, cif=None):
+    cif=pathlib.Path(cif) if cif else ROOT/'raw'/f'{pdb}.cif'
+    rows=list(loops(cif)); atoms=[r for r in rows if '_atom_site.Cartn_x' in r]
     lig=[r for r in atoms if r.get('_atom_site.auth_comp_id')==comp and r.get('_atom_site.type_symbol','').upper() not in {'H','D'}]
     bychain={}
     for a in lig: bychain.setdefault(a['_atom_site.auth_asym_id'],[]).append(a)
@@ -56,7 +57,10 @@ if __name__=='__main__':
     ap.add_argument('--pdb',default='6O4W')
     ap.add_argument('--ligand',default='E20')
     ap.add_argument('--output',default='ligand_geometry.json')
+    ap.add_argument('--cif',help='Read coordinates from this local CIF path')
     args=ap.parse_args()
-    out=calculate(args.pdb,args.ligand)
-    (ROOT/args.output).write_text(json.dumps(out,indent=2)+'\n')
+    out=calculate(args.pdb,args.ligand,args.cif)
+    output=pathlib.Path(args.output)
+    if not output.is_absolute(): output=ROOT/output
+    output.write_text(json.dumps(out,indent=2)+'\n')
     print(json.dumps(out,indent=2))
