@@ -2,3 +2,4 @@
 # 대용량 데이터 — git 추적 제외 (로컬 ~/dl-final-data/ 에 보관)
 data/*.csv
 data/*.txt
+data/
