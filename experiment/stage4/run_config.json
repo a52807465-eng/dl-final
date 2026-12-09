@@ -1,0 +1,96 @@
+{
+  "stage": "4 · 타겟 활성 판정 (자료 13장 ②)",
+  "started_utc": "2026-12-09T12:19:07.808586+00:00",
+  "elapsed_sec": 11.1,
+  "input_ids_file": "/Users/haneul/dl-final/experiment/stage3/admet.csv",
+  "input_ids_status_filter": "kept_admet",
+  "input_ids_sha256": "99101003f4e761b0ece15f05206525ad7717f302107fe9d65220cbe875b69f51",
+  "smiles_source": "/Users/haneul/dl-final/experiment/stage1/candidates_final.csv",
+  "checkpoint": "/Users/haneul/dl-final/experiment/stage4/model_activity.ckpt",
+  "checkpoint_sha256": "e86e8af22a922cdee6c59add4df0a0674ab13547480758ad6d108234fffdef59",
+  "model_summary": {
+    "type": "chemprop D-MPNN (분자 그래프 메시지 패싱 GNN)",
+    "chemprop_version": "2.3.1",
+    "torch_version": "2.15.0",
+    "message_passing": "BondMessagePassing (기본 하이퍼파라미터)",
+    "aggregation": "MeanAggregation",
+    "predictor": "RegressionFFN",
+    "batch_norm": true,
+    "epochs": 40,
+    "batch_size": 64,
+    "target_scaling": "학습셋 기준 StandardScaler, 출력에서 역변환",
+    "weight_init_derivation": "int(sha256(정렬된 학습 SMILES)) % (2**31-1)",
+    "weight_init_value": 184023708,
+    "note": "공개 체크포인트가 아니라 같은 단백질·같은 측정 조건 데이터로 직접 학습했다 (13장: 동일 단백질·측정 조건에 맞춘 모델 필요)"
+  },
+  "prediction": {
+    "input": "후보 분자 그래프 (SMILES -> RDKit Mol -> chemprop MolGraph)",
+    "output": "예측 pIC50",
+    "reading": "큰 값 = 높은 활성 방향",
+    "unit": "log 스케일 (pIC50 = 9 - log10(IC50[nM]))"
+  },
+  "decision_rule": {
+    "threshold": 6.0,
+    "rule": "예측 pIC50 >= 6.0 이면 유지",
+    "threshold_meaning": "IC50 1e+03 nM 에 해당"
+  },
+  "confidence": {
+    "MAE": 0.6948,
+    "RMSE": 0.977,
+    "R2": 0.4675,
+    "Spearman": 0.6941,
+    "evaluation_scheme": "골격 그룹 분리 (fold 0 평가 / fold 1 검증 / 나머지 학습)",
+    "n_test": 1009,
+    "note": "임계값 6.0 ± MAE 구간의 판정은 불확실하다. 예측 pIC50 은 실험 결합력이 아니다."
+  },
+  "counts": {
+    "input": 25263,
+    "smiles_missing": 0,
+    "predicted": 25263,
+    "kept": 4150,
+    "dropped": 21113,
+    "errors": 0
+  },
+  "training_set_overlap": {
+    "training_ids_file": "/Users/haneul/dl-final/data/activity/activity_ache_ic50_with_scaffold.csv",
+    "n_training_molecules": 5675,
+    "n_input_also_in_training": 19,
+    "n_kept_also_in_training": 7,
+    "n_kept_not_in_training": 4143,
+    "why_it_matters": "후보 라이브러리와 활성 학습셋이 모두 ChEMBL 37 이라 분자가 겹칠 수 있다. 겹친 분자의 예측 pIC50 은 일반화 성능이 아니라 학습 데이터 암기에 가깝다. 최종 후보를 고를 때는 in_training_set=False 쪽을 우선 보는 것이 안전하다."
+  },
+  "status_counts_cumulative": {
+    "dropped_inactive": 21113,
+    "kept_active": 4150
+  },
+  "status_counts_this_run": {
+    "dropped_inactive": 21113,
+    "kept_active": 4150
+  },
+  "pred_pic50_summary_kept": {
+    "min": 6.0,
+    "median": 6.3491,
+    "max": 11.3635
+  },
+  "verification": {
+    "unique_ids_in_output": 25263,
+    "status_sum_equals_input": true,
+    "duplicate_rows_in_output": 0,
+    "ids_missing_from_output": 0,
+    "problems": []
+  },
+  "runtime": {
+    "jobs": 7,
+    "batch_size": 256,
+    "molecules_per_sec": 3032.57,
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O",
+    "random_seed": "추론에 난수 없음"
+  },
+  "outputs": {
+    "activity_csv": "/Users/haneul/dl-final/experiment/stage4/activity.csv",
+    "candidates_stage4_csv": "/Users/haneul/dl-final/experiment/stage4/candidates_stage4.csv"
+  },
+  "scale_note": "13장: 다른 척도의 값은 더하지 않는다. logS·ADMET 확률·pIC50 을 합산하지 않고 순차 필터로 적용했다."
+}

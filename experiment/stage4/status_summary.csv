@@ -1,0 +1,6 @@
+status,verdict,count
+kept_active,keep,4150
+dropped_inactive,drop,21113
+error_missing_smiles,fail,0
+error_parse,fail,0
+TOTAL,,25263

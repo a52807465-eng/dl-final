@@ -1,0 +1,105 @@
+{
+  "stage": "2 · 용해도 회귀 판정 (자료 13·14장)",
+  "started_utc": "2026-12-09T08:31:58.410590+00:00",
+  "elapsed_sec": 80.2,
+  "input_file": "/Users/haneul/dl-final/experiment/stage1/candidates_final.csv",
+  "input_sha256": "c5654355e55bb11483d541753cc0c8e7514bddf1941d09fcb8350c762aa7d705",
+  "input_rows_read": 1160408,
+  "limit_applied": null,
+  "model_file": "/Users/haneul/dl-final/experiment/stage2/model_solubility.joblib",
+  "model_sha256": "70a7543a1fbb0004c0ff0607f47fbdd82015a70c2f13ee854e9efdfc3cbce1b2",
+  "model_summary": {
+    "type": "sklearn.neural_network.MLPRegressor (StandardScaler 전처리)",
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "max_iter": 3000,
+    "random_state_derivation": "int(sha256(정렬된 학습 SMILES)) % (2**31-1)",
+    "random_state_value": 1026373548
+  },
+  "prediction": {
+    "features": [
+      "mw",
+      "logp",
+      "hbd",
+      "hba",
+      "tpsa",
+      "rotb"
+    ],
+    "feature_source": {
+      "mw": "RDKit Descriptors.MolWt",
+      "logp": "RDKit Crippen.MolLogP",
+      "hbd": "RDKit Lipinski.NumHDonors",
+      "hba": "RDKit Lipinski.NumHAcceptors",
+      "tpsa": "RDKit Descriptors.TPSA",
+      "rotb": "RDKit rdMolDescriptors.CalcNumRotatableBonds"
+    },
+    "output": "예측 logS = log10(mol/L), 클수록 잘 녹는다고 예측"
+  },
+  "decision_rule": {
+    "threshold": -4.0,
+    "rule": "예측 logS >= -4.0 이면 유지, 미달이면 제외",
+    "representative_rule": "1단계 골격 그룹 대표(최대 3개)만 사용 — 대표 선택은 Ro5 위반 수 적은 순 → ID 사전순",
+    "sampling_rule": "sha256(ID) 정규화 점수 < 1.0 (1단계에서 전체 사용, 난수 시드 없음)"
+  },
+  "confidence": {
+    "metric": "MAE (평가셋 평균 절대오차)",
+    "value": 0.698,
+    "unit": "log10(mol/L)",
+    "evaluation_scheme": "골격 그룹 분리 5-fold",
+    "scaffold_split_rule": "fold = int(sha256(scaffold_smiles), 16) % 5  (고리 없는 분자는 scaffold='' 로 동일 그룹)",
+    "note": "임계값 경계 근처(약 -4 ± MAE)의 판정은 불확실하다."
+  },
+  "counts": {
+    "input": 1160408,
+    "skipped_not_representative": 0,
+    "failed": 0,
+    "scored": 1160408,
+    "kept": 325419,
+    "dropped_insoluble": 834989,
+    "unique_scaffolds_input": 738583,
+    "unique_scaffolds_kept": 234769
+  },
+  "status_counts": {
+    "kept_soluble": 325419,
+    "dropped_insoluble": 834989,
+    "skipped_not_representative": 0,
+    "error_missing_smiles": 0,
+    "error_parse": 0,
+    "error_descriptor": 0
+  },
+  "pred_logs_summary_kept": {
+    "min": -4.0,
+    "median": -3.3839,
+    "max": 8.0844
+  },
+  "verification": {
+    "status_sum_equals_input": true,
+    "unique_ids_equals_input": true,
+    "duplicate_id_examples": [],
+    "problems": []
+  },
+  "runtime": {
+    "jobs": 7,
+    "chunk_size": 100000,
+    "batch_size": 2000,
+    "random_seed": "사용하지 않음 (추론에 난수 없음, 폴드 배정은 골격 해시)",
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "sklearn": "1.9.1"
+  },
+  "outputs": {
+    "solubility_csv": "/Users/haneul/dl-final/experiment/stage2/solubility.csv",
+    "candidates_stage2_csv": "/Users/haneul/dl-final/experiment/stage2/candidates_stage2.csv",
+    "stage_counts_csv": "/Users/haneul/dl-final/experiment/stage2/stage_counts.csv",
+    "status_summary_csv": "/Users/haneul/dl-final/experiment/stage2/status_summary.csv"
+  },
+  "invalid_previous_files": [
+    "data/counts.csv (이전 실행 기록, Ro5 수치 오류 — 기준값으로 쓰지 않음)",
+    "data/solubility.csv (이전 실행 결과, 입력 후보군 변경으로 무효)"
+  ]
+}

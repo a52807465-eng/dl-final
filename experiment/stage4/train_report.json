@@ -1,0 +1,70 @@
+{
+  "stage": "타겟 활성 모델 학습 (자료 13장 ②)",
+  "started_utc": "2026-12-09T12:14:34.626174+00:00",
+  "elapsed_sec": 142.9,
+  "activity_file": "/Users/haneul/dl-final/data/activity/activity_ache_ic50_with_scaffold.csv",
+  "activity_sha256": "80eb643601c68bfc4445577ad676b9e71357169a6a1df567952c600e75a612ca",
+  "n_rows_file": 5767,
+  "n_used": 5675,
+  "n_parse_fail": 0,
+  "n_scaffold_fail": 0,
+  "output": {
+    "name": "pIC50",
+    "meaning": "예측 pIC50. 큰 값 = 높은 활성 방향",
+    "unit": "log 스케일 (pIC50 = 9 - log10(IC50[nM]))"
+  },
+  "model": {
+    "type": "chemprop D-MPNN (분자 그래프 메시지 패싱 GNN)",
+    "chemprop_version": "2.3.1",
+    "torch_version": "2.15.0",
+    "message_passing": "BondMessagePassing (기본 하이퍼파라미터)",
+    "aggregation": "MeanAggregation",
+    "predictor": "RegressionFFN",
+    "batch_norm": true,
+    "epochs": 40,
+    "batch_size": 64,
+    "target_scaling": "학습셋 기준 StandardScaler, 출력에서 역변환",
+    "weight_init_derivation": "int(sha256(정렬된 학습 SMILES)) % (2**31-1)",
+    "weight_init_value": 184023708,
+    "note": "공개 체크포인트가 아니라 같은 단백질·같은 측정 조건 데이터로 직접 학습했다 (13장: 동일 단백질·측정 조건에 맞춘 모델 필요)"
+  },
+  "evaluation": {
+    "scheme": "골격 그룹 분리 (fold 0 평가 / fold 1 검증 / 나머지 학습)",
+    "fold_sizes": {
+      "0": 1009,
+      "1": 1270,
+      "2": 1052,
+      "3": 1242,
+      "4": 1102
+    },
+    "fold_rule": "fold = int(sha256(scaffold_smiles), 16) % 5",
+    "leakage_check": "학습/검증/평가 사이 골격 집합 교집합 0 확인(assert)",
+    "n_train": 3396,
+    "n_val": 1270,
+    "n_test": 1009,
+    "n_unique_scaffolds": 2410,
+    "n_empty_scaffolds": 18,
+    "scaffold_extraction": {
+      "source": "CSV 컬럼 (add_scaffold.py · conda RDKit, 1단계와 동일 정의)",
+      "primary": "MurckoScaffold.MurckoScaffoldSmiles(mol=...)",
+      "fallback": "MurckoScaffold.GetScaffoldForMol -> MolToSmiles",
+      "primary_failures": 0,
+      "fallback_used": 0,
+      "both_failed": 0,
+      "first_primary_error": null
+    },
+    "MAE": 0.6948,
+    "RMSE": 0.977,
+    "R2": 0.4675,
+    "Spearman": 0.6941,
+    "note": "경계 근처 판정은 불확실하다. MAE 만큼의 오차를 전제로 임계값을 읽어야 한다."
+  },
+  "outputs": {
+    "checkpoint": "/Users/haneul/dl-final/experiment/stage4/model_activity.ckpt",
+    "test_predictions": "/Users/haneul/dl-final/experiment/stage4/test_predictions.csv"
+  },
+  "versions": {
+    "python": "3.14.10",
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O"
+  }
+}

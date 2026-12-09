@@ -1,0 +1,107 @@
+{
+  "started_utc": "2026-12-09T08:31:32.986956+00:00",
+  "elapsed_sec": 2.5,
+  "esol_file": "/Users/haneul/dl-final/data/delaney-processed.csv",
+  "esol_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "esol_rows": 1128,
+  "smiles_column": "smiles",
+  "target_column": "measured log solubility in mols per litre",
+  "target_unit": "logS = log10(mol/L)",
+  "n_used": 1128,
+  "n_failed_parse": 0,
+  "n_failed_descriptor": 0,
+  "n_missing_value": 0,
+  "feature_names": [
+    "mw",
+    "logp",
+    "hbd",
+    "hba",
+    "tpsa",
+    "rotb"
+  ],
+  "feature_source": {
+    "mw": "RDKit Descriptors.MolWt",
+    "logp": "RDKit Crippen.MolLogP",
+    "hbd": "RDKit Lipinski.NumHDonors",
+    "hba": "RDKit Lipinski.NumHAcceptors",
+    "tpsa": "RDKit Descriptors.TPSA",
+    "rotb": "RDKit rdMolDescriptors.CalcNumRotatableBonds"
+  },
+  "model": {
+    "type": "sklearn.neural_network.MLPRegressor (StandardScaler 전처리)",
+    "hidden_layer_sizes": [
+      32,
+      16
+    ],
+    "activation": "relu",
+    "solver": "adam",
+    "max_iter": 3000,
+    "random_state_derivation": "int(sha256(정렬된 학습 SMILES)) % (2**31-1)",
+    "random_state_value": 1026373548
+  },
+  "evaluation": {
+    "scheme": "골격 그룹 분리 5-fold",
+    "scaffold_rule": "Bemis-Murcko (MurckoScaffold.MurckoScaffoldSmiles, canonical SMILES)",
+    "fold_rule": "fold = int(sha256(scaffold_smiles), 16) % 5  (고리 없는 분자는 scaffold='' 로 동일 그룹)",
+    "n_unique_scaffolds": 269,
+    "leakage_check": "폴드별 골격 집합 교집합 0 확인(assert)",
+    "mae_mean": 0.698,
+    "mae_std": 0.1233,
+    "folds": [
+      {
+        "fold": 0,
+        "n_train": 1032,
+        "n_test": 96,
+        "n_test_scaffolds": 52,
+        "mae": 0.7191685754750218,
+        "rmse": 0.9121356336199902,
+        "r2": 0.8056702421835471
+      },
+      {
+        "fold": 1,
+        "n_train": 1028,
+        "n_test": 100,
+        "n_test_scaffolds": 52,
+        "mae": 0.9287008356692626,
+        "rmse": 1.2113014523087229,
+        "r2": 0.709615267731786
+      },
+      {
+        "fold": 2,
+        "n_train": 792,
+        "n_test": 336,
+        "n_test_scaffolds": 48,
+        "mae": 0.5861393647766336,
+        "rmse": 0.7799209801839795,
+        "r2": 0.7707151280116
+      },
+      {
+        "fold": 3,
+        "n_train": 1023,
+        "n_test": 105,
+        "n_test_scaffolds": 59,
+        "mae": 0.6258384820803661,
+        "rmse": 0.8468231781483927,
+        "r2": 0.828151027292831
+      },
+      {
+        "fold": 4,
+        "n_train": 637,
+        "n_test": 491,
+        "n_test_scaffolds": 58,
+        "mae": 0.6303308040770518,
+        "rmse": 0.8772199639930784,
+        "r2": 0.8474757334905698
+      }
+    ]
+  },
+  "model_file": "/Users/haneul/dl-final/experiment/stage2/model_solubility.joblib",
+  "model_sha256": "70a7543a1fbb0004c0ff0607f47fbdd82015a70c2f13ee854e9efdfc3cbce1b2",
+  "versions": {
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "sklearn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  }
+}

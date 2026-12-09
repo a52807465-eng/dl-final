@@ -3,3 +3,30 @@
 data/*.csv
 data/*.txt
 data/
+experiment/stage1/audit.csv.gz
+experiment/stage1/pass1_descriptors.csv
+experiment/stage1/pass1_descriptors.csv.partial
+experiment/stage1/candidates_final.csv
+experiment/stage1/scaffold_groups.csv
+.venv-admet/
+
+# ADMET 전용 가상환경
+.venv-admet/
+
+# 100MB 초과 — screen_stage1.py 로 재생성 가능
+experiment/stage1/candidates_final.csv
+experiment/stage1/pass1_descriptors.csv
+experiment/stage1/audit.csv.gz
+
+# 압축본(.gz)을 대신 커밋
+experiment/stage1/scaffold_groups.csv
+experiment/stage2/solubility.csv
+experiment/stage3/admet.csv
+
+# PDB 원본 79개는 find_pdb.py 로 재다운로드 가능. 선택한 구조만 유지
+experiment/structures/raw/*
+!experiment/structures/raw/4EY7.pdb
+
+__pycache__/
+*.pyc
+.DS_Store

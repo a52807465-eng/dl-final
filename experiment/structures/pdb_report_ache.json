@@ -1,0 +1,5114 @@
+{
+  "stage": "타겟 → PDB 구조 선택 (자료 7·17장)",
+  "started_utc": "2026-12-09T12:35:46.412462+00:00",
+  "elapsed_sec": 57.2,
+  "uniprot": {
+    "accession": "P22303",
+    "url": "https://www.uniprot.org/uniprotkb/P22303",
+    "xref_api_url": "https://rest.uniprot.org/uniprotkb/P22303.json?fields=xref_pdb",
+    "n_pdb_structures": 79
+  },
+  "method": {
+    "pdb_list_source": "UniProt 상호참조 (database=PDB)",
+    "structure_source": "https://files.rcsb.org/download/<ID>.pdb",
+    "parsing": "PDB 텍스트 직접 파싱 (TITLE, REMARK 2 RESOLUTION, SOURCE, SEQADV, HETATM)",
+    "why": "JSON 스키마 변경에 영향받지 않고, 결합 좌표를 같은 파일에서 바로 얻는다",
+    "ligand_filter": "완충액·동결보호제·당사슬 제외 목록 적용, 원자 수 >= 12",
+    "mutation_detection": "SEQADV 레코드의 ENGINEERED MUTATION 표시 (없으면 WT 로 추정)",
+    "caveat": "SEQADV 가 없다고 해서 변이가 전혀 없다고 단정할 수는 없다. 선택한 구조는 RCSB 페이지에서 직접 확인해야 한다."
+  },
+  "skipped": [
+    {
+      "pdb_id": "9OMS",
+      "reason": "PDB 형식 파일 없음 (mmCIF 만 제공될 수 있음)",
+      "url": "https://files.rcsb.org/download/9OMS.pdb"
+    },
+    {
+      "pdb_id": "9OMT",
+      "reason": "PDB 형식 파일 없음 (mmCIF 만 제공될 수 있음)",
+      "url": "https://files.rcsb.org/download/9OMT.pdb"
+    },
+    {
+      "pdb_id": "9F6R",
+      "reason": "PDB 형식 파일 없음 (mmCIF 만 제공될 수 있음)",
+      "url": "https://files.rcsb.org/download/9F6R.pdb"
+    },
+    {
+      "pdb_id": "7P1N",
+      "reason": "PDB 형식 파일 없음 (mmCIF 만 제공될 수 있음)",
+      "url": "https://files.rcsb.org/download/7P1N.pdb"
+    },
+    {
+      "pdb_id": "7P1P",
+      "reason": "PDB 형식 파일 없음 (mmCIF 만 제공될 수 있음)",
+      "url": "https://files.rcsb.org/download/7P1P.pdb"
+    }
+  ],
+  "candidates": [
+    {
+      "pdb_id": "4M0E",
+      "resolution_A": 2.0,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "1YL",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-17.198,-42.376,25.582",
+      "top_ligand_name": "DIHYDROTANSHINONE I",
+      "all_ligands": "1YL(21) 1YL(21)",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH DIHYDROTANSHINONE I",
+      "rcsb_url": "https://www.rcsb.org/structure/4M0E",
+      "ligand_detail": [
+        {
+          "comp_id": "1YL",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 21,
+          "chem_name": "DIHYDROTANSHINONE I",
+          "formula": "2(C18 H14 O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -17.198,
+            -42.376,
+            25.582
+          ],
+          "extent": [
+            9.5,
+            4.28,
+            5.48
+          ]
+        },
+        {
+          "comp_id": "1YL",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 21,
+          "chem_name": "DIHYDROTANSHINONE I",
+          "formula": "2(C18 H14 O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            12.113,
+            -52.564,
+            -23.359
+          ],
+          "extent": [
+            5.22,
+            8.86,
+            6.19
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O5V",
+      "resolution_A": 2.15,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "LND",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 40,
+      "top_ligand_center": "89.471,54.891,6.33",
+      "top_ligand_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPY",
+      "all_ligands": "LND(40) LND(40)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH OXIME REACTIVATOR RS-170B",
+      "rcsb_url": "https://www.rcsb.org/structure/6O5V",
+      "ligand_detail": [
+        {
+          "comp_id": "LND",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 40,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            89.471,
+            54.891,
+            6.33
+          ],
+          "extent": [
+            6.71,
+            8.79,
+            11.27
+          ]
+        },
+        {
+          "comp_id": "LND",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 40,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            92.528,
+            49.744,
+            -10.699
+          ],
+          "extent": [
+            8.39,
+            6.52,
+            10.94
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WVO",
+      "resolution_A": 2.19,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 42,
+      "top_ligand_center": "-16.283,-40.624,27.178",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(42) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH GD AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6WVO",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 42,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -16.283,
+            -40.624,
+            27.178
+          ],
+          "extent": [
+            9.18,
+            9.77,
+            6.21
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            12.12,
+            -53.337,
+            -26.523
+          ],
+          "extent": [
+            2.59,
+            8.79,
+            9.12
+          ]
+        },
+        {
+          "comp_id": "GD8",
+          "chain": "A",
+          "res_seq": "603",
+          "n_atoms": 10,
+          "chem_name": "(1R)-1,2,2-TRIMETHYLPROPYL (S)-METHYLPHOSPHINATE",
+          "formula": "2(C7 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -8.021,
+            -43.011,
+            29.81
+          ],
+          "extent": [
+            3.15,
+            4.54,
+            5.44
+          ]
+        },
+        {
+          "comp_id": "GD8",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 10,
+          "chem_name": "(1R)-1,2,2-TRIMETHYLPROPYL (S)-METHYLPHOSPHINATE",
+          "formula": "2(C7 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            6.618,
+            -60.821,
+            -23.485
+          ],
+          "extent": [
+            4.67,
+            5.18,
+            2.91
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5HF9",
+      "resolution_A": 2.2,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-17.027,-41.751,27.744",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH PARAOXON AND HI6",
+      "rcsb_url": "https://www.rcsb.org/structure/5HF9",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -17.027,
+            -41.751,
+            27.744
+          ],
+          "extent": [
+            9.57,
+            8.73,
+            5.97
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "610",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            11.858,
+            -53.958,
+            -26.588
+          ],
+          "extent": [
+            2.51,
+            9.07,
+            9.79
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.592,
+            -42.485,
+            27.38
+          ],
+          "extent": [
+            3.7,
+            2.65,
+            4.35
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            4.919,
+            -59.66,
+            -22.479
+          ],
+          "extent": [
+            4.06,
+            2.06,
+            4.27
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8DT7",
+      "resolution_A": 2.21,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "3VI",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 19,
+      "top_ligand_center": "90.498,53.575,4.19",
+      "top_ligand_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+      "all_ligands": "3VI(19) 3VI(19)",
+      "excluded_additives": "",
+      "title": "X-RAY STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH OXIME MMB4 (HACHE-MMB4)",
+      "rcsb_url": "https://www.rcsb.org/structure/8DT7",
+      "ligand_detail": [
+        {
+          "comp_id": "3VI",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 19,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            90.498,
+            53.575,
+            4.19
+          ],
+          "extent": [
+            5.5,
+            9.2,
+            10.24
+          ]
+        },
+        {
+          "comp_id": "3VI",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 19,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            91.746,
+            51.2,
+            -8.168
+          ],
+          "extent": [
+            5.57,
+            7.13,
+            11.67
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTL",
+      "resolution_A": 2.25,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "L1M",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 13,
+      "top_ligand_center": "-3.827,66.394,347.001",
+      "top_ligand_name": "ETHYL (R)-N-[(1E)-1-(DIETHYLAMINO) ETHYLIDENE]PHOSPHONAMIDATE",
+      "all_ligands": "L1M(13) L1M(13)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-234",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTL",
+      "ligand_detail": [
+        {
+          "comp_id": "L1M",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 13,
+          "chem_name": "ETHYL (R)-N-[(1E)-1-(DIETHYLAMINO) ETHYLIDENE]PHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -3.827,
+            66.394,
+            347.001
+          ],
+          "extent": [
+            7.96,
+            3.08,
+            3.98
+          ]
+        },
+        {
+          "comp_id": "L1M",
+          "chain": "B",
+          "res_seq": "604",
+          "n_atoms": 13,
+          "chem_name": "ETHYL (R)-N-[(1E)-1-(DIETHYLAMINO) ETHYLIDENE]PHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.481,
+            47.714,
+            353.53
+          ],
+          "extent": [
+            2.51,
+            6.16,
+            7.54
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6U37",
+      "resolution_A": 2.25,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "PQV",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 15,
+      "top_ligand_center": "-26.24,90.385,-7.07",
+      "top_ligand_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+      "all_ligands": "PQV(15) PQV(15)",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF VX-PHOSPHONYLATED HACHE IN COMPLEX WITH OXIME REACTIVATOR RS194B",
+      "rcsb_url": "https://www.rcsb.org/structure/6U37",
+      "ligand_detail": [
+        {
+          "comp_id": "PQV",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 15,
+          "chem_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+          "formula": "2(C10 H19 N3 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -26.24,
+            90.385,
+            -7.07
+          ],
+          "extent": [
+            4.46,
+            6.69,
+            6.76
+          ]
+        },
+        {
+          "comp_id": "PQV",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 15,
+          "chem_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+          "formula": "2(C10 H19 N3 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -29.231,
+            85.412,
+            9.625
+          ],
+          "extent": [
+            3.95,
+            7.19,
+            7.22
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -27.673,
+            94.985,
+            -15.52
+          ],
+          "extent": [
+            2.49,
+            2.04,
+            4.37
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -33.941,
+            84.203,
+            18.013
+          ],
+          "extent": [
+            2.58,
+            1.73,
+            3.88
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQW",
+      "resolution_A": 2.28,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "51.522,16.136,25.85",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH VX(-) AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQW",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            51.522,
+            16.136,
+            25.85
+          ],
+          "extent": [
+            6.94,
+            5.97,
+            9.74
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            121.84,
+            40.733,
+            27.421
+          ],
+          "extent": [
+            8.45,
+            9.0,
+            6.03
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            53.822,
+            24.635,
+            23.074
+          ],
+          "extent": [
+            2.76,
+            3.32,
+            2.19
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            112.86,
+            41.616,
+            27.983
+          ],
+          "extent": [
+            3.19,
+            2.38,
+            2.88
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4EY5",
+      "resolution_A": 2.3,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HUP",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 18,
+      "top_ligand_center": "-9.453,-43.66,31.879",
+      "top_ligand_name": "HUPERZINE A",
+      "all_ligands": "HUP(18) HUP(18)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH (-)-HUPERZINE A",
+      "rcsb_url": "https://www.rcsb.org/structure/4EY5",
+      "ligand_detail": [
+        {
+          "comp_id": "HUP",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 18,
+          "chem_name": "HUPERZINE A",
+          "formula": "2(C15 H18 N2 O)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -9.453,
+            -43.66,
+            31.879
+          ],
+          "extent": [
+            4.29,
+            6.41,
+            7.09
+          ]
+        },
+        {
+          "comp_id": "HUP",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 18,
+          "chem_name": "HUPERZINE A",
+          "formula": "2(C15 H18 N2 O)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            8.681,
+            -61.981,
+            -25.125
+          ],
+          "extent": [
+            4.31,
+            5.48,
+            7.09
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4M0F",
+      "resolution_A": 2.3,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "1YK",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 38,
+      "top_ligand_center": "-14.75,-43.367,27.734",
+      "top_ligand_name": "TERRITREM B",
+      "all_ligands": "1YK(38) 1YK(38)",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH TERRITREM B",
+      "rcsb_url": "https://www.rcsb.org/structure/4M0F",
+      "ligand_detail": [
+        {
+          "comp_id": "1YK",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 38,
+          "chem_name": "TERRITREM B",
+          "formula": "2(C29 H34 O9)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -14.75,
+            -43.367,
+            27.734
+          ],
+          "extent": [
+            13.62,
+            5.78,
+            10.95
+          ]
+        },
+        {
+          "comp_id": "1YK",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 38,
+          "chem_name": "TERRITREM B",
+          "formula": "2(C29 H34 O9)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            11.032,
+            -55.876,
+            -23.834
+          ],
+          "extent": [
+            9.1,
+            15.77,
+            4.92
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O4X",
+      "resolution_A": 2.3,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "AA",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 15,
+      "top_ligand_center": "100.485,47.638,-9.538",
+      "top_ligand_name": "9-AMINOACRIDINE",
+      "all_ligands": "AA(15) AA(15)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH 9-AMINOACRIDINE",
+      "rcsb_url": "https://www.rcsb.org/structure/6O4X",
+      "ligand_detail": [
+        {
+          "comp_id": "AA",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 15,
+          "chem_name": "9-AMINOACRIDINE",
+          "formula": "2(C13 H11 N2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            100.485,
+            47.638,
+            -9.538
+          ],
+          "extent": [
+            1.4,
+            4.77,
+            6.83
+          ]
+        },
+        {
+          "comp_id": "AA",
+          "chain": "B",
+          "res_seq": "603",
+          "n_atoms": 15,
+          "chem_name": "9-AMINOACRIDINE",
+          "formula": "2(C13 H11 N2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            91.457,
+            63.196,
+            17.19
+          ],
+          "extent": [
+            3.84,
+            3.47,
+            6.89
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQU",
+      "resolution_A": 2.31,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-40.461,37.349,-27.584",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE WITH REACTIVATOR HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQU",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -40.461,
+            37.349,
+            -27.584
+          ],
+          "extent": [
+            7.62,
+            5.62,
+            9.43
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -44.278,
+            -12.249,
+            -24.59
+          ],
+          "extent": [
+            4.51,
+            9.71,
+            8.55
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4EY7",
+      "resolution_A": 2.35,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "E20",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 28,
+      "top_ligand_center": "-14.108,-43.833,27.67",
+      "top_ligand_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+      "all_ligands": "E20(28) E20(28)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH DONEPEZIL",
+      "rcsb_url": "https://www.rcsb.org/structure/4EY7",
+      "ligand_detail": [
+        {
+          "comp_id": "E20",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -14.108,
+            -43.833,
+            27.67
+          ],
+          "extent": [
+            13.34,
+            5.28,
+            10.36
+          ]
+        },
+        {
+          "comp_id": "E20",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            10.945,
+            -56.551,
+            -23.468
+          ],
+          "extent": [
+            6.73,
+            14.75,
+            5.46
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O4W",
+      "resolution_A": 2.35,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "E20",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 28,
+      "top_ligand_center": "89.033,85.166,-4.854",
+      "top_ligand_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+      "all_ligands": "E20(28) E20(28)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH DONEPEZIL",
+      "rcsb_url": "https://www.rcsb.org/structure/6O4W",
+      "ligand_detail": [
+        {
+          "comp_id": "E20",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            89.033,
+            85.166,
+            -4.854
+          ],
+          "extent": [
+            7.12,
+            11.53,
+            10.48
+          ]
+        },
+        {
+          "comp_id": "E20",
+          "chain": "B",
+          "res_seq": "604",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            94.583,
+            94.724,
+            17.007
+          ],
+          "extent": [
+            12.52,
+            5.78,
+            10.76
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O50",
+      "resolution_A": 2.35,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "EBW",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 30,
+      "top_ligand_center": "34.623,-14.183,-8.59",
+      "top_ligand_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETH",
+      "all_ligands": "EBW(30) EBW(30)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH BW284C51",
+      "rcsb_url": "https://www.rcsb.org/structure/6O50",
+      "ligand_detail": [
+        {
+          "comp_id": "EBW",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETHYL-N-PROP-2-ENYLBENZENAMINIUM",
+          "formula": "2(C27 H38 N2 O 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            34.623,
+            -14.183,
+            -8.59
+          ],
+          "extent": [
+            6.32,
+            12.08,
+            13.81
+          ]
+        },
+        {
+          "comp_id": "EBW",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETHYL-N-PROP-2-ENYLBENZENAMINIUM",
+          "formula": "2(C27 H38 N2 O 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            29.527,
+            -22.81,
+            12.529
+          ],
+          "extent": [
+            11.76,
+            6.52,
+            13.71
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WV1",
+      "resolution_A": 2.37,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "B",
+      "top_ligand_atoms": 42,
+      "top_ligand_center": "120.568,40.413,27.246",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(42) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH GB AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6WV1",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 42,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            120.568,
+            40.413,
+            27.246
+          ],
+          "extent": [
+            7.16,
+            10.53,
+            5.91
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "608",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            51.693,
+            15.985,
+            25.465
+          ],
+          "extent": [
+            7.22,
+            4.42,
+            10.07
+          ]
+        },
+        {
+          "comp_id": "UCJ",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 7,
+          "chem_name": "PROPAN-2-YL HYDROGEN (S)-METHYLPHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            54.058,
+            24.322,
+            22.856
+          ],
+          "extent": [
+            3.97,
+            3.8,
+            2.11
+          ]
+        },
+        {
+          "comp_id": "UCJ",
+          "chain": "B",
+          "res_seq": "604",
+          "n_atoms": 7,
+          "chem_name": "PROPAN-2-YL HYDROGEN (S)-METHYLPHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            112.31,
+            41.483,
+            28.401
+          ],
+          "extent": [
+            3.18,
+            3.1,
+            3.69
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4EY6",
+      "resolution_A": 2.4,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "GNT",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-9.942,-43.488,30.291",
+      "top_ligand_name": "(-)-GALANTHAMINE",
+      "all_ligands": "GNT(21) GNT(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH (-)-GALANTAMINE",
+      "rcsb_url": "https://www.rcsb.org/structure/4EY6",
+      "ligand_detail": [
+        {
+          "comp_id": "GNT",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 21,
+          "chem_name": "(-)-GALANTHAMINE",
+          "formula": "2(C17 H21 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -9.942,
+            -43.488,
+            30.291
+          ],
+          "extent": [
+            8.0,
+            3.71,
+            6.98
+          ]
+        },
+        {
+          "comp_id": "GNT",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 21,
+          "chem_name": "(-)-GALANTHAMINE",
+          "formula": "2(C17 H21 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            8.682,
+            -60.48,
+            -24.274
+          ],
+          "extent": [
+            7.63,
+            5.95,
+            4.02
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5FPQ",
+      "resolution_A": 2.4,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "SGB",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 13,
+      "top_ligand_center": "54.73,26.544,22.707",
+      "top_ligand_name": "O-[(S)-METHYL(1-METHYLETHOXY)PHOSPHORYL]-L-SERINE",
+      "all_ligands": "SGB(13) SGB(13)",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF HOMO SAPIENS ACETYLCHOLINESTERASE PHOSPHONYLATED BY SARIN.",
+      "rcsb_url": "https://www.rcsb.org/structure/5FPQ",
+      "ligand_detail": [
+        {
+          "comp_id": "SGB",
+          "chain": "A",
+          "res_seq": "203",
+          "n_atoms": 13,
+          "chem_name": "O-[(S)-METHYL(1-METHYLETHOXY)PHOSPHORYL]-L-SERINE",
+          "formula": "2(C7 H16 N O5 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            54.73,
+            26.544,
+            22.707
+          ],
+          "extent": [
+            4.01,
+            8.33,
+            2.34
+          ]
+        },
+        {
+          "comp_id": "SGB",
+          "chain": "B",
+          "res_seq": "203",
+          "n_atoms": 13,
+          "chem_name": "O-[(S)-METHYL(1-METHYLETHOXY)PHOSPHORYL]-L-SERINE",
+          "formula": "2(C7 H16 N O5 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            111.084,
+            41.714,
+            28.327
+          ],
+          "extent": [
+            7.93,
+            4.88,
+            2.8
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6U34",
+      "resolution_A": 2.4,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "PQV",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 15,
+      "top_ligand_center": "69.647,145.556,-11.634",
+      "top_ligand_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+      "all_ligands": "PQV(15) PQV(15)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH OXIME REACTIVATOR RS194B",
+      "rcsb_url": "https://www.rcsb.org/structure/6U34",
+      "ligand_detail": [
+        {
+          "comp_id": "PQV",
+          "chain": "A",
+          "res_seq": "603",
+          "n_atoms": 15,
+          "chem_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+          "formula": "2(C10 H19 N3 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            69.647,
+            145.556,
+            -11.634
+          ],
+          "extent": [
+            4.28,
+            7.48,
+            6.13
+          ]
+        },
+        {
+          "comp_id": "PQV",
+          "chain": "B",
+          "res_seq": "604",
+          "n_atoms": 15,
+          "chem_name": "(2E)-N-[2-(AZEPAN-1-YL)ETHYL]-2-(HYDROXYIMINO)ACETAMIDE",
+          "formula": "2(C10 H19 N3 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            55.24,
+            145.689,
+            16.017
+          ],
+          "extent": [
+            4.27,
+            7.41,
+            5.73
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTK",
+      "resolution_A": 2.41,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "L0S",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 12,
+      "top_ligand_center": "-3.821,66.397,347.761",
+      "top_ligand_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDAT",
+      "all_ligands": "L0S(12) L0S(12)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-232",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTK",
+      "ligand_detail": [
+        {
+          "comp_id": "L0S",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -3.821,
+            66.397,
+            347.761
+          ],
+          "extent": [
+            6.67,
+            3.84,
+            3.61
+          ]
+        },
+        {
+          "comp_id": "L0S",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.464,
+            47.875,
+            354.16
+          ],
+          "extent": [
+            2.86,
+            5.76,
+            7.19
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NEA",
+      "resolution_A": 2.42,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HLO",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 24,
+      "top_ligand_center": "-0.548,74.026,350.097",
+      "top_ligand_name": "1-[({2,4-BIS[(E)-(HYDROXYIMINO)METHYL]PYRIDINIUM-1- YL}METHOXY)METHYL]",
+      "all_ligands": "HLO(24) HLO(24)",
+      "excluded_additives": "",
+      "title": "HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH REACTIVATOR, HLO7",
+      "rcsb_url": "https://www.rcsb.org/structure/6NEA",
+      "ligand_detail": [
+        {
+          "comp_id": "HLO",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 24,
+          "chem_name": "1-[({2,4-BIS[(E)-(HYDROXYIMINO)METHYL]PYRIDINIUM-1- YL}METHOXY)METHYL]-4-CARBAMOYLPYRIDINIUM",
+          "formula": "2(C15 H17 N5 O4 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -0.548,
+            74.026,
+            350.097
+          ],
+          "extent": [
+            8.04,
+            8.32,
+            10.02
+          ]
+        },
+        {
+          "comp_id": "HLO",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 24,
+          "chem_name": "1-[({2,4-BIS[(E)-(HYDROXYIMINO)METHYL]PYRIDINIUM-1- YL}METHOXY)METHYL]-4-CARBAMOYLPYRIDINIUM",
+          "formula": "2(C15 H17 N5 O4 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -68.839,
+            49.826,
+            351.758
+          ],
+          "extent": [
+            11.3,
+            10.44,
+            5.67
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTH",
+      "resolution_A": 2.42,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "L0S",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 12,
+      "top_ligand_center": "56.715,24.779,23.413",
+      "top_ligand_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDAT",
+      "all_ligands": "L0S(12) L0S(12)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY (S) STEREOISOMER OF A-232",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTH",
+      "ligand_detail": [
+        {
+          "comp_id": "L0S",
+          "chain": "A",
+          "res_seq": "608",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            56.715,
+            24.779,
+            23.413
+          ],
+          "extent": [
+            6.79,
+            3.76,
+            3.29
+          ]
+        },
+        {
+          "comp_id": "L0S",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            7.966,
+            43.515,
+            29.837
+          ],
+          "extent": [
+            2.73,
+            5.73,
+            6.65
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQY",
+      "resolution_A": 2.45,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "53.622,-16.227,25.975",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH EMPA AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQY",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            53.622,
+            -16.227,
+            25.975
+          ],
+          "extent": [
+            6.73,
+            6.0,
+            10.22
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -16.876,
+            -40.82,
+            27.469
+          ],
+          "extent": [
+            8.53,
+            8.91,
+            6.47
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 7,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            47.165,
+            -23.92,
+            24.401
+          ],
+          "extent": [
+            2.63,
+            4.39,
+            2.45
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 7,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -8.544,
+            -44.232,
+            31.671
+          ],
+          "extent": [
+            4.74,
+            2.51,
+            2.28
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O66",
+      "resolution_A": 2.45,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 4,
+      "top_ligand": "LND",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 20,
+      "top_ligand_center": "64.778,140.558,-5.506",
+      "top_ligand_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPY",
+      "all_ligands": "LND(20) LND(20) SVX(12) SVX(12)",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF VX-PHOSPHONYLATED HACHE IN COMPLEX WITH OXIME REACTIVATOR RS-170B",
+      "rcsb_url": "https://www.rcsb.org/structure/6O66",
+      "ligand_detail": [
+        {
+          "comp_id": "LND",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            64.778,
+            140.558,
+            -5.506
+          ],
+          "extent": [
+            8.74,
+            5.51,
+            9.14
+          ]
+        },
+        {
+          "comp_id": "LND",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            59.586,
+            140.342,
+            10.344
+          ],
+          "extent": [
+            8.74,
+            5.4,
+            8.98
+          ]
+        },
+        {
+          "comp_id": "SVX",
+          "chain": "A",
+          "res_seq": "203",
+          "n_atoms": 12,
+          "chem_name": "O-[(R)-ETHOXY(METHYL)PHOSPHORYL]-L-SERINE",
+          "formula": "2(C6 H14 N O5 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            69.147,
+            143.497,
+            -16.719
+          ],
+          "extent": [
+            3.41,
+            3.58,
+            8.22
+          ]
+        },
+        {
+          "comp_id": "SVX",
+          "chain": "B",
+          "res_seq": "203",
+          "n_atoms": 12,
+          "chem_name": "O-[(R)-ETHOXY(METHYL)PHOSPHORYL]-L-SERINE",
+          "formula": "2(C6 H14 N O5 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            55.251,
+            143.531,
+            21.496
+          ],
+          "extent": [
+            3.29,
+            3.57,
+            8.39
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7D9O",
+      "resolution_A": 2.45,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "H0L",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 30,
+      "top_ligand_center": "-13.703,-43.19,27.814",
+      "top_ligand_name": "(2R)-2-[[4-FLUORANYL-1-[(4-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]",
+      "all_ligands": "H0L(30) H0L(30)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH COMPOUND 2",
+      "rcsb_url": "https://www.rcsb.org/structure/7D9O",
+      "ligand_detail": [
+        {
+          "comp_id": "H0L",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2R)-2-[[4-FLUORANYL-1-[(4-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -13.703,
+            -43.19,
+            27.814
+          ],
+          "extent": [
+            13.97,
+            5.52,
+            10.72
+          ]
+        },
+        {
+          "comp_id": "H0L",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2R)-2-[[4-FLUORANYL-1-[(4-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -54.103,
+            -18.581,
+            23.605
+          ],
+          "extent": [
+            10.77,
+            13.42,
+            5.54
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7E3H",
+      "resolution_A": 2.45,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "E20",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 28,
+      "top_ligand_center": "-43.369,37.729,-30.314",
+      "top_ligand_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+      "all_ligands": "E20(28) E20(28)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH DONEPEZIL",
+      "rcsb_url": "https://www.rcsb.org/structure/7E3H",
+      "ligand_detail": [
+        {
+          "comp_id": "E20",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -43.369,
+            37.729,
+            -30.314
+          ],
+          "extent": [
+            14.93,
+            6.39,
+            5.35
+          ]
+        },
+        {
+          "comp_id": "E20",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 28,
+          "chem_name": "1-BENZYL-4-[(5,6-DIMETHOXY-1-INDANON-2-YL) METHYL]PIPERIDINE",
+          "formula": "2(C24 H29 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -44.85,
+            9.506,
+            -81.321
+          ],
+          "extent": [
+            4.32,
+            13.46,
+            10.36
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WUY",
+      "resolution_A": 2.46,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "B",
+      "top_ligand_atoms": 42,
+      "top_ligand_center": "0.616,74.355,351.218",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(42) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH GA AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6WUY",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 42,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            0.616,
+            74.355,
+            351.218
+          ],
+          "extent": [
+            9.57,
+            4.95,
+            9.18
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            36.857,
+            50.207,
+            352.726
+          ],
+          "extent": [
+            4.36,
+            9.73,
+            7.05
+          ]
+        },
+        {
+          "comp_id": "ELT",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 8,
+          "chem_name": "ETHOXY-~{N},~{N}-DIMETHYL-PHOSPHONAMIDIC ACID",
+          "formula": "2(C4 H12 N O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            45.295,
+            49.353,
+            352.756
+          ],
+          "extent": [
+            2.97,
+            2.92,
+            3.23
+          ]
+        },
+        {
+          "comp_id": "ELT",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "ETHOXY-~{N},~{N}-DIMETHYL-PHOSPHONAMIDIC ACID",
+          "formula": "2(C4 H12 N O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -1.188,
+            66.3,
+            347.695
+          ],
+          "extent": [
+            3.74,
+            3.43,
+            2.41
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTM",
+      "resolution_A": 2.55,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 4,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "52.734,-15.992,26.502",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21) L0S(12) L0S(12)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-232 IN COMPLEX WITH THE REACTIVATOR, HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTM",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            52.734,
+            -15.992,
+            26.502
+          ],
+          "extent": [
+            7.57,
+            4.39,
+            9.98
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -16.309,
+            -40.949,
+            26.92
+          ],
+          "extent": [
+            4.63,
+            9.96,
+            5.81
+          ]
+        },
+        {
+          "comp_id": "L0S",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            48.677,
+            -24.485,
+            23.205
+          ],
+          "extent": [
+            7.26,
+            3.56,
+            3.32
+          ]
+        },
+        {
+          "comp_id": "L0S",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 12,
+          "chem_name": "METHYL (R)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -8.135,
+            -43.349,
+            29.967
+          ],
+          "extent": [
+            2.73,
+            6.17,
+            6.77
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQV",
+      "resolution_A": 2.6,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-57.148,-19.923,347.596",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH VX(+) AND HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQV",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -57.148,
+            -19.923,
+            347.596
+          ],
+          "extent": [
+            7.08,
+            10.79,
+            6.12
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -12.285,
+            -43.823,
+            354.261
+          ],
+          "extent": [
+            11.1,
+            6.68,
+            5.38
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -53.159,
+            -24.728,
+            345.41
+          ],
+          "extent": [
+            3.69,
+            1.7,
+            4.14
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.411,
+            -41.377,
+            350.505
+          ],
+          "extent": [
+            1.28,
+            2.55,
+            4.77
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7RB7",
+      "resolution_A": 2.6,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "3VI",
+      "top_ligand_chain": "B",
+      "top_ligand_atoms": 19,
+      "top_ligand_center": "92.06,51.538,-7.508",
+      "top_ligand_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+      "all_ligands": "3VI(19)",
+      "excluded_additives": "",
+      "title": "ROOM TEMPERATURE STRUCTURE OF HACHE IN COMPLEX WITH SUBSTRATE ANALOG 4K-TMA AND MMB4 OXIME",
+      "rcsb_url": "https://www.rcsb.org/structure/7RB7",
+      "ligand_detail": [
+        {
+          "comp_id": "3VI",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 19,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            92.06,
+            51.538,
+            -7.508
+          ],
+          "extent": [
+            4.13,
+            5.56,
+            12.73
+          ]
+        },
+        {
+          "comp_id": "NWA",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 10,
+          "chem_name": "4,4-DIHYDROXY-N,N,N-TRIMETHYLPENTAN-1-AMINIUM",
+          "formula": "2(C8 H20 N O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            91.78,
+            61.377,
+            14.523
+          ],
+          "extent": [
+            4.44,
+            5.55,
+            4.8
+          ]
+        },
+        {
+          "comp_id": "3VI",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 10,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            90.585,
+            53.909,
+            5.066
+          ],
+          "extent": [
+            2.6,
+            4.92,
+            5.74
+          ]
+        },
+        {
+          "comp_id": "NWA",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 10,
+          "chem_name": "4,4-DIHYDROXY-N,N,N-TRIMETHYLPENTAN-1-AMINIUM",
+          "formula": "2(C8 H20 N O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            98.995,
+            48.799,
+            -18.357
+          ],
+          "extent": [
+            6.05,
+            2.31,
+            4.77
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8DT5",
+      "resolution_A": 2.6,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "LND",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 20,
+      "top_ligand_center": "64.615,147.253,6.996",
+      "top_ligand_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPY",
+      "all_ligands": "LND(20) LND(20)",
+      "excluded_additives": "",
+      "title": "X-RAY STRUCTURE OF HUMAN ACETYLCHOLINESTERASE TERNARY COMPLEX WITH PARAOXON AND OXIME RS170B (POX-HACHE-RS170B)",
+      "rcsb_url": "https://www.rcsb.org/structure/8DT5",
+      "ligand_detail": [
+        {
+          "comp_id": "LND",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            64.615,
+            147.253,
+            6.996
+          ],
+          "extent": [
+            8.72,
+            5.23,
+            8.42
+          ]
+        },
+        {
+          "comp_id": "LND",
+          "chain": "B",
+          "res_seq": "607",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            59.815,
+            147.489,
+            -8.818
+          ],
+          "extent": [
+            8.76,
+            5.17,
+            8.43
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            68.626,
+            145.072,
+            16.18
+          ],
+          "extent": [
+            1.92,
+            4.43,
+            3.62
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            55.842,
+            145.194,
+            -18.162
+          ],
+          "extent": [
+            2.37,
+            3.81,
+            4.57
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTG",
+      "resolution_A": 2.65,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 4,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 42,
+      "top_ligand_center": "17.15,40.108,26.82",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(42) HI6(21) L1M(13) L1M(13)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-234 IN COMPLEX WITH REACTIVATOR, HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTG",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 42,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            17.15,
+            40.108,
+            26.82
+          ],
+          "extent": [
+            7.75,
+            9.44,
+            6.84
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            51.006,
+            15.512,
+            25.883
+          ],
+          "extent": [
+            6.18,
+            5.7,
+            9.63
+          ]
+        },
+        {
+          "comp_id": "L1M",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 13,
+          "chem_name": "ETHYL (R)-N-[(1E)-1-(DIETHYLAMINO) ETHYLIDENE]PHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            7.952,
+            42.835,
+            29.703
+          ],
+          "extent": [
+            2.7,
+            6.15,
+            7.57
+          ]
+        },
+        {
+          "comp_id": "L1M",
+          "chain": "B",
+          "res_seq": "609",
+          "n_atoms": 13,
+          "chem_name": "ETHYL (R)-N-[(1E)-1-(DIETHYLAMINO) ETHYLIDENE]PHOSPHONAMIDATE",
+          "formula": "2(C8 H19 N2 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            55.9,
+            24.221,
+            23.23
+          ],
+          "extent": [
+            8.04,
+            3.34,
+            4.52
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7D9Q",
+      "resolution_A": 2.66,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "H1R",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 30,
+      "top_ligand_center": "-44.121,-9.663,-26.319",
+      "top_ligand_name": "(2S)-2-[[4-FLUORANYL-1-[(3-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]",
+      "all_ligands": "H1R(30) H1R(30)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH COMPOUND 7",
+      "rcsb_url": "https://www.rcsb.org/structure/7D9Q",
+      "ligand_detail": [
+        {
+          "comp_id": "H1R",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2S)-2-[[4-FLUORANYL-1-[(3-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -44.121,
+            -9.663,
+            -26.319
+          ],
+          "extent": [
+            4.92,
+            13.88,
+            10.97
+          ]
+        },
+        {
+          "comp_id": "H1R",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2S)-2-[[4-FLUORANYL-1-[(3-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -42.948,
+            37.57,
+            -30.445
+          ],
+          "extent": [
+            15.18,
+            5.64,
+            5.6
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTN",
+      "resolution_A": 2.7,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "HI6",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 21,
+      "top_ligand_center": "-39.563,37.438,-27.556",
+      "top_ligand_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}ME",
+      "all_ligands": "HI6(21) HI6(21)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-230 IN COMPLEX WITH THE REACTIVATOR, HI-6",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTN",
+      "ligand_detail": [
+        {
+          "comp_id": "HI6",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -39.563,
+            37.438,
+            -27.556
+          ],
+          "extent": [
+            7.26,
+            5.62,
+            9.8
+          ]
+        },
+        {
+          "comp_id": "HI6",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 21,
+          "chem_name": "4-(AMINOCARBONYL)-1-[({2-[(E)-(HYDROXYIMINO) METHYL]PYRIDINIUM-1-YL}METHOXY)METHYL]PYRIDINIUM",
+          "formula": "2(C14 H16 N4 O3 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -43.072,
+            -6.138,
+            -26.964
+          ],
+          "extent": [
+            8.8,
+            7.23,
+            3.67
+          ]
+        },
+        {
+          "comp_id": "L2Y",
+          "chain": "A",
+          "res_seq": "608",
+          "n_atoms": 11,
+          "chem_name": "(S)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDIC FLUORIDE",
+          "formula": "2(C7 H16 F N2 O P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -48.859,
+            36.65,
+            -30.731
+          ],
+          "extent": [
+            4.15,
+            6.79,
+            2.69
+          ]
+        },
+        {
+          "comp_id": "L2Y",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 11,
+          "chem_name": "(S)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDIC FLUORIDE",
+          "formula": "2(C7 H16 F N2 O P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -41.045,
+            -14.06,
+            -23.981
+          ],
+          "extent": [
+            6.28,
+            2.94,
+            6.23
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O5R",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "LND",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 20,
+      "top_ligand_center": "60.349,141.574,4.524",
+      "top_ligand_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPY",
+      "all_ligands": "LND(20) LND(20)",
+      "excluded_additives": "",
+      "title": "ROOM TEMPERATURE STRUCTURE OF BINARY COMPLEX OF NATIVE HACHE WITH OXIME REACTIVATOR RS-170B",
+      "rcsb_url": "https://www.rcsb.org/structure/6O5R",
+      "ligand_detail": [
+        {
+          "comp_id": "LND",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            60.349,
+            141.574,
+            4.524
+          ],
+          "extent": [
+            7.81,
+            5.55,
+            8.95
+          ]
+        },
+        {
+          "comp_id": "LND",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            65.135,
+            141.555,
+            -10.885
+          ],
+          "extent": [
+            7.66,
+            4.48,
+            8.89
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O5S",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "LND",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 20,
+      "top_ligand_center": "26.988,-18.455,-6.324",
+      "top_ligand_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPY",
+      "all_ligands": "LND(20) LND(20)",
+      "excluded_additives": "",
+      "title": "ROOM TEMPERATURE STRUCTURE OF VX-PHOSPHONYLATED HACHE IN COMPLEX WITH OXIME REACTIVATOR RS-170B",
+      "rcsb_url": "https://www.rcsb.org/structure/6O5S",
+      "ligand_detail": [
+        {
+          "comp_id": "LND",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            26.988,
+            -18.455,
+            -6.324
+          ],
+          "extent": [
+            5.92,
+            9.28,
+            9.0
+          ]
+        },
+        {
+          "comp_id": "LND",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 20,
+          "chem_name": "4-CARBAMOYL-1-(3-{2-[(E)-(HYDROXYIMINO)METHYL]-1H- IMIDAZOL-1-YL}PROPYL)PYRIDIN-1-IUM",
+          "formula": "2(C13 H16 N5 O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            29.246,
+            -14.147,
+            9.212
+          ],
+          "extent": [
+            7.43,
+            7.37,
+            9.29
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "603",
+          "n_atoms": 7,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "4(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            30.168,
+            -26.965,
+            -13.782
+          ],
+          "extent": [
+            2.5,
+            2.69,
+            4.6
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "603",
+          "n_atoms": 7,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "4(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            38.22,
+            -12.618,
+            16.596
+          ],
+          "extent": [
+            2.45,
+            2.15,
+            5.02
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "4(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            27.709,
+            -23.173,
+            -15.719
+          ],
+          "extent": [
+            2.47,
+            2.16,
+            3.74
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "4(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            33.922,
+            -12.46,
+            18.733
+          ],
+          "extent": [
+            2.41,
+            1.67,
+            4.03
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8DT4",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "3VI",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 19,
+      "top_ligand_center": "1.345,39.014,5.514",
+      "top_ligand_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+      "all_ligands": "3VI(19) 3VI(19)",
+      "excluded_additives": "",
+      "title": "X-RAY STRUCTURE OF HUMAN ACETYLCHOLINESTERASE TERNARY COMPLEX WITH PARAOXON AND OXIME MMB4 (POX-HACHE-MMB4)",
+      "rcsb_url": "https://www.rcsb.org/structure/8DT4",
+      "ligand_detail": [
+        {
+          "comp_id": "3VI",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 19,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            1.345,
+            39.014,
+            5.514
+          ],
+          "extent": [
+            7.79,
+            3.31,
+            11.76
+          ]
+        },
+        {
+          "comp_id": "3VI",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 19,
+          "chem_name": "1,1'-METHYLENEBIS{4-[(E)-(HYDROXYIMINO)METHYL]PYRIDIN- 1-IUM}",
+          "formula": "2(C13 H14 N4 O2 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -1.859,
+            39.492,
+            -6.512
+          ],
+          "extent": [
+            6.95,
+            3.47,
+            12.14
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            6.591,
+            37.05,
+            16.689
+          ],
+          "extent": [
+            2.61,
+            3.92,
+            4.27
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -6.6,
+            37.049,
+            -17.724
+          ],
+          "extent": [
+            2.39,
+            3.81,
+            4.18
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7D9P",
+      "resolution_A": 2.85,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "H0R",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 30,
+      "top_ligand_center": "13.926,43.128,27.73",
+      "top_ligand_name": "(2S)-2-[[4-FLUORANYL-1-[(2-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]",
+      "all_ligands": "H0R(30) H0R(30)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH COMPOUND 12",
+      "rcsb_url": "https://www.rcsb.org/structure/7D9P",
+      "ligand_detail": [
+        {
+          "comp_id": "H0R",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2S)-2-[[4-FLUORANYL-1-[(2-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            13.926,
+            43.128,
+            27.73
+          ],
+          "extent": [
+            13.12,
+            6.34,
+            10.99
+          ]
+        },
+        {
+          "comp_id": "H0R",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "(2S)-2-[[4-FLUORANYL-1-[(2-FLUOROPHENYL) METHYL]PIPERIDIN-4-YL]METHYL]-5,6-DIMETHOXY-2,3- DIHYDROINDEN-1-ONE",
+          "formula": "2(C24 H27 F2 N O3)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            54.131,
+            18.537,
+            23.601
+          ],
+          "extent": [
+            11.1,
+            12.92,
+            5.23
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7XN1",
+      "resolution_A": 2.85,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "THA",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 15,
+      "top_ligand_center": "48.324,-39.995,-30.076",
+      "top_ligand_name": "TACRINE",
+      "all_ligands": "THA(15) THA(15)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH TACRINE",
+      "rcsb_url": "https://www.rcsb.org/structure/7XN1",
+      "ligand_detail": [
+        {
+          "comp_id": "THA",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 15,
+          "chem_name": "TACRINE",
+          "formula": "2(C13 H14 N2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            48.324,
+            -39.995,
+            -30.076
+          ],
+          "extent": [
+            6.73,
+            4.71,
+            4.04
+          ]
+        },
+        {
+          "comp_id": "THA",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 15,
+          "chem_name": "TACRINE",
+          "formula": "2(C13 H14 N2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.492,
+            -13.82,
+            -85.284
+          ],
+          "extent": [
+            6.89,
+            5.07,
+            1.51
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8AEV",
+      "resolution_A": 2.89,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "LWU",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 27,
+      "top_ligand_center": "199.681,98.347,6.25",
+      "top_ligand_name": "1-(2-(2-((6-(DIHYDROXYMETHYL)-2-PHENYLPYRIMIDIN-4-YL) METHYLENE)HYDRAZ",
+      "all_ligands": "LWU(27)",
+      "excluded_additives": "",
+      "title": "HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH N,N,N-TRIMETHYL-2-OXO-2-(2- (PYRIDIN-2-YLMETHYLENE)HYDRAZINEYL)ETHAN-1-AMINIU",
+      "rcsb_url": "https://www.rcsb.org/structure/8AEV",
+      "ligand_detail": [
+        {
+          "comp_id": "LWU",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 27,
+          "chem_name": "1-(2-(2-((6-(DIHYDROXYMETHYL)-2-PHENYLPYRIMIDIN-4-YL) METHYLENE)HYDRAZINEYL)-2-OXOETHYL)PYRIDIN-1-IUM",
+          "formula": "C19 H20 N5 O3 1+",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            199.681,
+            98.347,
+            6.25
+          ],
+          "extent": [
+            11.58,
+            8.21,
+            10.5
+          ]
+        },
+        {
+          "comp_id": "TIS",
+          "chain": "A",
+          "res_seq": "203",
+          "n_atoms": 10,
+          "chem_name": "O-(1,1-DIHYDROXYETHYL)-L-SERINE",
+          "formula": "2(C5 H11 N O5)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            193.045,
+            91.69,
+            6.718
+          ],
+          "extent": [
+            4.63,
+            4.97,
+            3.25
+          ]
+        },
+        {
+          "comp_id": "TIS",
+          "chain": "B",
+          "res_seq": "203",
+          "n_atoms": 10,
+          "chem_name": "O-(1,1-DIHYDROXYETHYL)-L-SERINE",
+          "formula": "2(C5 H11 N O5)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            156.922,
+            119.672,
+            -24.798
+          ],
+          "extent": [
+            4.12,
+            5.51,
+            3.03
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "2X8B",
+      "resolution_A": 2.95,
+      "organisms": "DENDROASPIS ANGUSTICEPS; HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "SEN",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 12,
+      "top_ligand_center": "116.566,106.939,-138.749",
+      "top_ligand_name": "O-[N,N-DIMETHYLPHOSPHORAMIDATE]-L-SERINE",
+      "all_ligands": "SEN(12)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE INHIBITED BY AGED TABUN AND COMPLEXED WITH FASCICULIN-II",
+      "rcsb_url": "https://www.rcsb.org/structure/2X8B",
+      "ligand_detail": [
+        {
+          "comp_id": "SEN",
+          "chain": "A",
+          "res_seq": "203",
+          "n_atoms": 12,
+          "chem_name": "O-[N,N-DIMETHYLPHOSPHORAMIDATE]-L-SERINE",
+          "formula": "C5 H13 N2 O5 P",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            116.566,
+            106.939,
+            -138.749
+          ],
+          "extent": [
+            4.43,
+            4.52,
+            6.37
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6U3P",
+      "resolution_A": 3.0,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "PQY",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 23,
+      "top_ligand_center": "32.85,-13.167,8.555",
+      "top_ligand_name": "(2E,2'E)-N,N'-[1,4-DIAZEPANE-1,4-DIYLDI(ETHANE-2,1- DIYL)]BIS[2-(HYDRO",
+      "all_ligands": "PQY(23)",
+      "excluded_additives": "",
+      "title": "BINARY COMPLEX OF NATIVE HACHE WITH OXIME REACTIVATOR LG-703",
+      "rcsb_url": "https://www.rcsb.org/structure/6U3P",
+      "ligand_detail": [
+        {
+          "comp_id": "PQY",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 23,
+          "chem_name": "(2E,2'E)-N,N'-[1,4-DIAZEPANE-1,4-DIYLDI(ETHANE-2,1- DIYL)]BIS[2-(HYDROXYIMINO)ACETAMIDE]",
+          "formula": "C13 H24 N6 O4",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            32.85,
+            -13.167,
+            8.555
+          ],
+          "extent": [
+            10.14,
+            5.05,
+            13.05
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6ZWE",
+      "resolution_A": 3.0,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "QRH",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 41,
+      "top_ligand_center": "-120.152,41.263,1.588",
+      "top_ligand_name": "(2~{E},4~{E})-5-(1,3-BENZODIOXOL-5-YL)-~{N}-[6- (TRIPHENYL-$L^{5}-PHOS",
+      "all_ligands": "QRH(41)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH ((6- ((2E,4E)-5-(BENZO[D][1,3]DIOXOL-5-YL)PENTA-2,4-DIEN",
+      "rcsb_url": "https://www.rcsb.org/structure/6ZWE",
+      "ligand_detail": [
+        {
+          "comp_id": "QRH",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 41,
+          "chem_name": "(2~{E},4~{E})-5-(1,3-BENZODIOXOL-5-YL)-~{N}-[6- (TRIPHENYL-$L^{5}-PHOSPHANYL)HEXYL]PENTA-2,4-DIENAMIDE",
+          "formula": "C36 H38 N O3 P",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -120.152,
+            41.263,
+            1.588
+          ],
+          "extent": [
+            7.66,
+            16.73,
+            13.12
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8AEN",
+      "resolution_A": 3.01,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "LWL",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 16,
+      "top_ligand_center": "-194.314,-94.226,8.93",
+      "top_ligand_name": "N,N,N-TRIMETHYL-2-OXO-2-(2-(PYRIDIN-2-YLMETHYLENE) HYDRAZINEYL)ETHAN-1",
+      "all_ligands": "LWL(16) LWL(16)",
+      "excluded_additives": "",
+      "title": "HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH ZINC AND N,N,N-TRIMETHYL-2- OXO-2-(2-(PYRIDIN-2-YLMETHYLENE)HYDRAZINEYL)ETHAN",
+      "rcsb_url": "https://www.rcsb.org/structure/8AEN",
+      "ligand_detail": [
+        {
+          "comp_id": "LWL",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 16,
+          "chem_name": "N,N,N-TRIMETHYL-2-OXO-2-(2-(PYRIDIN-2-YLMETHYLENE) HYDRAZINEYL)ETHAN-1-AMINIUM",
+          "formula": "2(C11 H17 N4 O 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -194.314,
+            -94.226,
+            8.93
+          ],
+          "extent": [
+            3.22,
+            2.13,
+            10.02
+          ]
+        },
+        {
+          "comp_id": "LWL",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 16,
+          "chem_name": "N,N,N-TRIMETHYL-2-OXO-2-(2-(PYRIDIN-2-YLMETHYLENE) HYDRAZINEYL)ETHAN-1-AMINIUM",
+          "formula": "2(C11 H17 N4 O 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -154.112,
+            -115.769,
+            -22.649
+          ],
+          "extent": [
+            9.53,
+            5.68,
+            3.38
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6F25",
+      "resolution_A": 3.05,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "CVZ",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 45,
+      "top_ligand_center": "202.443,99.334,3.389",
+      "top_ligand_name": "3-[(~{E})-5-[ETHYL-[(2-NITROPHENYL)METHYL]AMINO]PENT-1- ENYL]-1-[5-[ET",
+      "all_ligands": "CVZ(45) CVZ(45)",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH C35.",
+      "rcsb_url": "https://www.rcsb.org/structure/6F25",
+      "ligand_detail": [
+        {
+          "comp_id": "CVZ",
+          "chain": "A",
+          "res_seq": "613",
+          "n_atoms": 45,
+          "chem_name": "3-[(~{E})-5-[ETHYL-[(2-NITROPHENYL)METHYL]AMINO]PENT-1- ENYL]-1-[5-[ETHYL-[(2-NITROPHENYL) METHYL]AMINO]PENTYL]-6-METHYL-PYRIMIDINE-2,4-DIONE",
+          "formula": "2(C33 H44 N6 O6)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            202.443,
+            99.334,
+            3.389
+          ],
+          "extent": [
+            19.1,
+            12.96,
+            11.09
+          ]
+        },
+        {
+          "comp_id": "CVZ",
+          "chain": "B",
+          "res_seq": "610",
+          "n_atoms": 45,
+          "chem_name": "3-[(~{E})-5-[ETHYL-[(2-NITROPHENYL)METHYL]AMINO]PENT-1- ENYL]-1-[5-[ETHYL-[(2-NITROPHENYL) METHYL]AMINO]PENTYL]-6-METHYL-PYRIMIDINE-2,4-DIONE",
+          "formula": "2(C33 H44 N6 O6)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            154.328,
+            107.696,
+            -31.132
+          ],
+          "extent": [
+            13.61,
+            20.17,
+            15.2
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4BDT",
+      "resolution_A": 3.1,
+      "organisms": "DENDROASPIS ANGUSTICEPS; HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 1,
+      "top_ligand": "HUW",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 22,
+      "top_ligand_center": "-2.087,-35.174,-51.681",
+      "top_ligand_name": "HUPRINE W",
+      "all_ligands": "HUW(22)",
+      "excluded_additives": "",
+      "title": "HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH HUPRINE W AND FASCICULIN 2",
+      "rcsb_url": "https://www.rcsb.org/structure/4BDT",
+      "ligand_detail": [
+        {
+          "comp_id": "HUW",
+          "chain": "A",
+          "res_seq": "701",
+          "n_atoms": 22,
+          "chem_name": "HUPRINE W",
+          "formula": "C18 H19 CL N2 O",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -2.087,
+            -35.174,
+            -51.681
+          ],
+          "extent": [
+            4.83,
+            7.87,
+            8.02
+          ]
+        },
+        {
+          "comp_id": "FUL",
+          "chain": "C",
+          "res_seq": "3",
+          "n_atoms": 10,
+          "chem_name": "BETA-L-FUCOPYRANOSE",
+          "formula": "C6 H12 O5",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -6.766,
+            -32.938,
+            -30.726
+          ],
+          "extent": [
+            3.27,
+            3.11,
+            4.37
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O52",
+      "resolution_A": 3.2,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "EBW",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 30,
+      "top_ligand_center": "5.041,35.177,-8.483",
+      "top_ligand_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETH",
+      "all_ligands": "EBW(30) EBW(30)",
+      "excluded_additives": "",
+      "title": "ROOM TEMPERATURE STRUCTURE OF BINARY COMPLEX OF NATIVE HACHE WITH BW284C51",
+      "rcsb_url": "https://www.rcsb.org/structure/6O52",
+      "ligand_detail": [
+        {
+          "comp_id": "EBW",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETHYL-N-PROP-2-ENYLBENZENAMINIUM",
+          "formula": "2(C27 H38 N2 O 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            5.041,
+            35.177,
+            -8.483
+          ],
+          "extent": [
+            11.21,
+            9.75,
+            14.63
+          ]
+        },
+        {
+          "comp_id": "EBW",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 30,
+          "chem_name": "4-(5-{4-[DIMETHYL(PROP-2-ENYL)AMMONIO]PHENYL}-3- OXOPENTYL)-N,N-DIMETHYL-N-PROP-2-ENYLBENZENAMINIUM",
+          "formula": "2(C27 H38 N2 O 2+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -5.075,
+            35.227,
+            12.733
+          ],
+          "extent": [
+            11.08,
+            9.64,
+            14.25
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6NTO",
+      "resolution_A": 2.05,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY A-230",
+      "rcsb_url": "https://www.rcsb.org/structure/6NTO",
+      "ligand_detail": [
+        {
+          "comp_id": "L2Y",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 11,
+          "chem_name": "(S)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDIC FLUORIDE",
+          "formula": "2(C7 H16 F N2 O P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            3.255,
+            -53.725,
+            -30.643
+          ],
+          "extent": [
+            3.64,
+            6.82,
+            2.86
+          ]
+        },
+        {
+          "comp_id": "L2Y",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 11,
+          "chem_name": "(S)-N-[(1E)-1-(DIETHYLAMINO)ETHYLIDENE]-P- METHYLPHOSPHONAMIDIC FLUORIDE",
+          "formula": "2(C7 H16 F N2 O P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -41.232,
+            -14.185,
+            -24.005
+          ],
+          "extent": [
+            6.04,
+            2.38,
+            6.1
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6O69",
+      "resolution_A": 2.08,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 2,
+      "wild_type_guess": false,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF DOUBLE MUTANT L380R/F535K OF HUMAN ACETYLCHOLINESTERASE",
+      "rcsb_url": "https://www.rcsb.org/structure/6O69",
+      "ligand_detail": [],
+      "mutation_records": [
+        "6O69 ARG A 380 UNP P22303 LEU 411 ENGINEERED MUTATION",
+        "6O69 LYS A 535 UNP P22303 PHE 566 ENGINEERED MUTATION"
+      ]
+    },
+    {
+      "pdb_id": "5HF5",
+      "resolution_A": 2.15,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH PARAOXON IN THE UNAGED STATE (PREDOMINANT ACYL LOOP CONF",
+      "rcsb_url": "https://www.rcsb.org/structure/5HF5",
+      "ligand_detail": [
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.743,
+            -41.984,
+            26.871
+          ],
+          "extent": [
+            3.54,
+            2.27,
+            4.03
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            5.228,
+            -58.983,
+            -21.882
+          ],
+          "extent": [
+            3.56,
+            2.22,
+            4.49
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4EY4",
+      "resolution_A": 2.16,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN THE APO STATE",
+      "rcsb_url": "https://www.rcsb.org/structure/4EY4",
+      "ligand_detail": [],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5HFA",
+      "resolution_A": 2.2,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH PARAOXON AND 2-PAM",
+      "rcsb_url": "https://www.rcsb.org/structure/5HFA",
+      "ligand_detail": [
+        {
+          "comp_id": "FP1",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 10,
+          "chem_name": "N-HYDROXY-1-(1-METHYLPYRIDIN-2(1H)-YLIDENE)METHANAMINE",
+          "formula": "3(C7 H10 N2 O)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -9.082,
+            -45.335,
+            31.944
+          ],
+          "extent": [
+            4.15,
+            5.98,
+            1.86
+          ]
+        },
+        {
+          "comp_id": "FP1",
+          "chain": "A",
+          "res_seq": "608",
+          "n_atoms": 10,
+          "chem_name": "N-HYDROXY-1-(1-METHYLPYRIDIN-2(1H)-YLIDENE)METHANAMINE",
+          "formula": "3(C7 H10 N2 O)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -17.189,
+            -38.897,
+            26.968
+          ],
+          "extent": [
+            4.1,
+            4.2,
+            3.39
+          ]
+        },
+        {
+          "comp_id": "FP1",
+          "chain": "B",
+          "res_seq": "609",
+          "n_atoms": 10,
+          "chem_name": "N-HYDROXY-1-(1-METHYLPYRIDIN-2(1H)-YLIDENE)METHANAMINE",
+          "formula": "3(C7 H10 N2 O)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            9.522,
+            -62.795,
+            -23.557
+          ],
+          "extent": [
+            4.05,
+            2.49,
+            5.19
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.59,
+            -41.866,
+            27.158
+          ],
+          "extent": [
+            3.91,
+            2.73,
+            4.05
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            5.135,
+            -58.876,
+            -22.132
+          ],
+          "extent": [
+            3.78,
+            2.33,
+            4.43
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQZ",
+      "resolution_A": 2.22,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY VX",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQZ",
+      "ligand_detail": [
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            50.364,
+            -24.573,
+            346.536
+          ],
+          "extent": [
+            4.26,
+            3.12,
+            2.23
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            96.705,
+            -41.302,
+            351.746
+          ],
+          "extent": [
+            3.05,
+            2.45,
+            2.95
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WUZ",
+      "resolution_A": 2.25,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY GB",
+      "rcsb_url": "https://www.rcsb.org/structure/6WUZ",
+      "ligand_detail": [
+        {
+          "comp_id": "UCJ",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 7,
+          "chem_name": "PROPAN-2-YL HYDROGEN (S)-METHYLPHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.232,
+            48.905,
+            351.459
+          ],
+          "extent": [
+            3.17,
+            3.62,
+            2.62
+          ]
+        },
+        {
+          "comp_id": "UCJ",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 7,
+          "chem_name": "PROPAN-2-YL HYDROGEN (S)-METHYLPHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -1.942,
+            66.373,
+            346.327
+          ],
+          "extent": [
+            3.67,
+            3.27,
+            1.84
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQT",
+      "resolution_A": 2.27,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY (-) STEREOISOMER OF VX",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQT",
+      "ligand_detail": [
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "607",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            53.651,
+            24.384,
+            22.99
+          ],
+          "extent": [
+            3.04,
+            3.48,
+            2.07
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            112.381,
+            41.029,
+            27.785
+          ],
+          "extent": [
+            3.21,
+            2.3,
+            2.86
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WVQ",
+      "resolution_A": 2.29,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY GP",
+      "rcsb_url": "https://www.rcsb.org/structure/6WVQ",
+      "ligand_detail": [
+        {
+          "comp_id": "UCY",
+          "chain": "A",
+          "res_seq": "606",
+          "n_atoms": 11,
+          "chem_name": "(1S)-2,2-DIMETHYLCYCLOPENTYL (R)-METHYLPHOSPHINATE",
+          "formula": "2(C8 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            56.952,
+            24.644,
+            23.627
+          ],
+          "extent": [
+            5.32,
+            3.52,
+            3.31
+          ]
+        },
+        {
+          "comp_id": "UCY",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 11,
+          "chem_name": "(1S)-2,2-DIMETHYLCYCLOPENTYL (R)-METHYLPHOSPHINATE",
+          "formula": "2(C8 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            113.069,
+            43.154,
+            30.078
+          ],
+          "extent": [
+            3.91,
+            4.74,
+            6.07
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5FOQ",
+      "resolution_A": 2.3,
+      "organisms": "MUS MUSCULUS",
+      "is_human": false,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 2,
+      "top_ligand": "GC8",
+      "top_ligand_chain": "A",
+      "top_ligand_atoms": 26,
+      "top_ligand_center": "31.285,22.359,11.158",
+      "top_ligand_name": "2-(2,4-DICHLOROPHENOXY)-N-[4-(1-PIPERIDINYLMETHYL) PHENYL]ACETAMIDE",
+      "all_ligands": "GC8(26) GC8(26)",
+      "excluded_additives": "P15(48)",
+      "title": "ACETYLCHOLINESTERASE IN COMPLEX WITH C7653",
+      "rcsb_url": "https://www.rcsb.org/structure/5FOQ",
+      "ligand_detail": [
+        {
+          "comp_id": "GC8",
+          "chain": "A",
+          "res_seq": "1543",
+          "n_atoms": 26,
+          "chem_name": "2-(2,4-DICHLOROPHENOXY)-N-[4-(1-PIPERIDINYLMETHYL) PHENYL]ACETAMIDE",
+          "formula": "2(C20 H22 CL2 N2 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            31.285,
+            22.359,
+            11.158
+          ],
+          "extent": [
+            13.11,
+            8.77,
+            8.85
+          ]
+        },
+        {
+          "comp_id": "GC8",
+          "chain": "B",
+          "res_seq": "1544",
+          "n_atoms": 26,
+          "chem_name": "2-(2,4-DICHLOROPHENOXY)-N-[4-(1-PIPERIDINYLMETHYL) PHENYL]ACETAMIDE",
+          "formula": "2(C20 H22 CL2 N2 O2)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            9.17,
+            -7.107,
+            -37.085
+          ],
+          "extent": [
+            10.29,
+            14.16,
+            4.17
+          ]
+        },
+        {
+          "comp_id": "P15",
+          "chain": "B",
+          "res_seq": "1547",
+          "n_atoms": 48,
+          "chem_name": "2,5,8,11,14,17-HEXAOXANONADECAN-19-OL",
+          "formula": "C13 H28 O7",
+          "looks_like_additive": true,
+          "additive_reason": "HEXAOXA",
+          "center": [
+            17.331,
+            7.208,
+            -12.188
+          ],
+          "extent": [
+            15.62,
+            7.11,
+            6.14
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5HF6",
+      "resolution_A": 2.3,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH PARAOXON IN THE AGED STATE",
+      "rcsb_url": "https://www.rcsb.org/structure/5HF6",
+      "ligand_detail": [
+        {
+          "comp_id": "EFS",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 6,
+          "chem_name": "ETHYL DIHYDROGEN PHOSPHATE",
+          "formula": "2(C2 H7 O4 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.503,
+            -42.436,
+            26.971
+          ],
+          "extent": [
+            1.02,
+            2.5,
+            4.54
+          ]
+        },
+        {
+          "comp_id": "EFS",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 6,
+          "chem_name": "ETHYL DIHYDROGEN PHOSPHATE",
+          "formula": "2(C2 H7 O4 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            4.665,
+            -59.843,
+            -21.842
+          ],
+          "extent": [
+            2.18,
+            2.33,
+            4.29
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WVP",
+      "resolution_A": 2.31,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY GF",
+      "rcsb_url": "https://www.rcsb.org/structure/6WVP",
+      "ligand_detail": [
+        {
+          "comp_id": "WW2",
+          "chain": "A",
+          "res_seq": "602",
+          "n_atoms": 10,
+          "chem_name": "CYCLOHEXYL (S)-METHYLPHOSPHONOFLUORIDOATE",
+          "formula": "2(C7 H14 F O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            8.214,
+            42.992,
+            29.691
+          ],
+          "extent": [
+            2.63,
+            4.87,
+            5.67
+          ]
+        },
+        {
+          "comp_id": "WW2",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 10,
+          "chem_name": "CYCLOHEXYL (S)-METHYLPHOSPHONOFLUORIDOATE",
+          "formula": "2(C7 H14 F O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            56.23,
+            24.746,
+            23.07
+          ],
+          "extent": [
+            6.42,
+            2.77,
+            2.29
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "1VZJ",
+      "resolution_A": 2.35,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "STRUCTURE OF THE TETRAMERIZATION DOMAIN OF ACETYLCHOLINESTERASE: FOUR- FOLD INTERACTION OF A WWW MOTIF WITH A LEFT-HANDE",
+      "rcsb_url": "https://www.rcsb.org/structure/1VZJ",
+      "ligand_detail": [
+        {
+          "comp_id": "MSE",
+          "chain": "A",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            38.424,
+            21.483,
+            27.249
+          ],
+          "extent": [
+            5.05,
+            3.47,
+            2.61
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "B",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            32.595,
+            21.843,
+            18.833
+          ],
+          "extent": [
+            3.33,
+            3.07,
+            4.11
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "C",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            25.217,
+            27.343,
+            24.135
+          ],
+          "extent": [
+            3.24,
+            4.94,
+            3.2
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "D",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            28.085,
+            22.091,
+            32.945
+          ],
+          "extent": [
+            3.73,
+            3.34,
+            3.98
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "E",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            10.395,
+            -3.038,
+            51.446
+          ],
+          "extent": [
+            4.97,
+            3.69,
+            2.62
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "F",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            14.857,
+            -3.081,
+            60.67
+          ],
+          "extent": [
+            3.41,
+            3.0,
+            4.12
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "G",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            23.147,
+            2.517,
+            56.92
+          ],
+          "extent": [
+            3.53,
+            4.61,
+            3.29
+          ]
+        },
+        {
+          "comp_id": "MSE",
+          "chain": "H",
+          "res_seq": "21",
+          "n_atoms": 8,
+          "chem_name": "SELENOMETHIONINE",
+          "formula": "8(C5 H11 N O2 SE)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            21.507,
+            -2.484,
+            47.519
+          ],
+          "extent": [
+            3.22,
+            3.37,
+            4.64
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6CQX",
+      "resolution_A": 2.4,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY VX(+)",
+      "rcsb_url": "https://www.rcsb.org/structure/6CQX",
+      "ligand_detail": [
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -48.621,
+            33.719,
+            -32.145
+          ],
+          "extent": [
+            2.3,
+            3.64,
+            3.5
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -39.898,
+            -14.566,
+            -27.216
+          ],
+          "extent": [
+            2.75,
+            1.12,
+            4.31
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7RB6",
+      "resolution_A": 2.4,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "LOW TEMPERATURE STRUCTURE OF HACHE IN COMPLEX WITH SUBSTRATE ANALOG 4K-TMA",
+      "rcsb_url": "https://www.rcsb.org/structure/7RB6",
+      "ligand_detail": [
+        {
+          "comp_id": "NWA",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 10,
+          "chem_name": "4,4-DIHYDROXY-N,N,N-TRIMETHYLPENTAN-1-AMINIUM",
+          "formula": "2(C8 H20 N O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            28.836,
+            -25.083,
+            -14.673
+          ],
+          "extent": [
+            4.21,
+            5.61,
+            4.98
+          ]
+        },
+        {
+          "comp_id": "NWA",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 10,
+          "chem_name": "4,4-DIHYDROXY-N,N,N-TRIMETHYLPENTAN-1-AMINIUM",
+          "formula": "2(C8 H20 N O2 1+)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            36.112,
+            -12.379,
+            18.129
+          ],
+          "extent": [
+            5.99,
+            2.36,
+            5.01
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7E3D",
+      "resolution_A": 2.5,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE",
+      "rcsb_url": "https://www.rcsb.org/structure/7E3D",
+      "ligand_detail": [],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "4EY8",
+      "resolution_A": 2.6,
+      "organisms": "DENDROASPIS ANGUSTICEPS; HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH FASCICULIN-2",
+      "rcsb_url": "https://www.rcsb.org/structure/4EY8",
+      "ligand_detail": [],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "5HQ3",
+      "resolution_A": 2.6,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 102,
+      "wild_type_guess": false,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "STABLE, HIGH-EXPRESSION VARIANT OF HUMAN ACETYLCHOLINESTERASE",
+      "rcsb_url": "https://www.rcsb.org/structure/5HQ3",
+      "ligand_detail": [
+        {
+          "comp_id": "VX",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -40.478,
+            -6.964,
+            12.958
+          ],
+          "extent": [
+            2.45,
+            3.56,
+            3.14
+          ]
+        },
+        {
+          "comp_id": "VX",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 6,
+          "chem_name": "O-ETHYLMETHYLPHOSPHONIC ACID ESTER GROUP",
+          "formula": "2(C3 H9 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -43.134,
+            8.014,
+            -40.969
+          ],
+          "extent": [
+            1.58,
+            3.16,
+            4.09
+          ]
+        }
+      ],
+      "mutation_records": [
+        "5HQ3 THR A 12 UNP P22303 VAL 43 ENGINEERED MUTATION",
+        "5HQ3 THR A 23 UNP P22303 LYS 54 ENGINEERED MUTATION",
+        "5HQ3 VAL A 42 UNP P22303 MET 73 ENGINEERED MUTATION",
+        "5HQ3 ARG A 48 UNP P22303 LEU 79 ENGINEERED MUTATION",
+        "5HQ3 TRP A 60 UNP P22303 VAL 91 ENGINEERED MUTATION",
+        "5HQ3 ASN A 67 UNP P22303 SER 98 ENGINEERED MUTATION",
+        "5HQ3 ASN A 91 UNP P22303 GLU 122 ENGINEERED MUTATION",
+        "5HQ3 LYS A 109 UNP P22303 THR 140 ENGINEERED MUTATION",
+        "5HQ3 ASN A 110 UNP P22303 SER 141 ENGINEERED MUTATION",
+        "5HQ3 ALA A 112 UNP P22303 THR 143 ENGINEERED MUTATION"
+      ]
+    },
+    {
+      "pdb_id": "6WVC",
+      "resolution_A": 2.6,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY GD",
+      "rcsb_url": "https://www.rcsb.org/structure/6WVC",
+      "ligand_detail": [
+        {
+          "comp_id": "UCY",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 10,
+          "chem_name": "(1S)-2,2-DIMETHYLCYCLOPENTYL (R)-METHYLPHOSPHINATE",
+          "formula": "2(C8 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -3.823,
+            66.463,
+            347.204
+          ],
+          "extent": [
+            5.42,
+            3.34,
+            2.99
+          ]
+        },
+        {
+          "comp_id": "UCY",
+          "chain": "B",
+          "res_seq": "604",
+          "n_atoms": 10,
+          "chem_name": "(1S)-2,2-DIMETHYLCYCLOPENTYL (R)-METHYLPHOSPHINATE",
+          "formula": "2(C8 H17 O2 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.462,
+            48.09,
+            353.652
+          ],
+          "extent": [
+            2.81,
+            4.57,
+            5.86
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "6WUV",
+      "resolution_A": 2.63,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF RECOMBINANT HUMAN ACETYLCHOLINESTERASE INHIBITED BY GA",
+      "rcsb_url": "https://www.rcsb.org/structure/6WUV",
+      "ligand_detail": [
+        {
+          "comp_id": "ELT",
+          "chain": "A",
+          "res_seq": "603",
+          "n_atoms": 8,
+          "chem_name": "ETHOXY-~{N},~{N}-DIMETHYL-PHOSPHONAMIDIC ACID",
+          "formula": "2(C4 H12 N O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            44.617,
+            48.999,
+            351.639
+          ],
+          "extent": [
+            2.47,
+            2.77,
+            4.04
+          ]
+        },
+        {
+          "comp_id": "ELT",
+          "chain": "B",
+          "res_seq": "602",
+          "n_atoms": 8,
+          "chem_name": "ETHOXY-~{N},~{N}-DIMETHYL-PHOSPHONAMIDIC ACID",
+          "formula": "2(C4 H12 N O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -1.583,
+            66.015,
+            346.533
+          ],
+          "extent": [
+            4.31,
+            4.13,
+            3.34
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "1B41",
+      "resolution_A": 2.76,
+      "organisms": "DENDROASPIS ANGUSTICEPS; HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 1,
+      "wild_type_guess": false,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "HUMAN ACETYLCHOLINESTERASE COMPLEXED WITH FASCICULIN-II, GLYCOSYLATED PROTEIN",
+      "rcsb_url": "https://www.rcsb.org/structure/1B41",
+      "ligand_detail": [],
+      "mutation_records": [
+        "1B41 ASN B 47 UNP P01403 TYR 47 ENGINEERED MUTATION"
+      ]
+    },
+    {
+      "pdb_id": "5HF8",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE IN COMPLEX WITH PARAOXON (ALTERNATIVE ACYL LOOP CONFORMATION)",
+      "rcsb_url": "https://www.rcsb.org/structure/5HF8",
+      "ligand_detail": [
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "605",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.742,
+            -42.477,
+            27.729
+          ],
+          "extent": [
+            3.42,
+            3.11,
+            4.33
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "606",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            5.833,
+            -59.009,
+            -22.234
+          ],
+          "extent": [
+            4.47,
+            2.22,
+            4.21
+          ]
+        },
+        {
+          "comp_id": "EFS",
+          "chain": "A",
+          "res_seq": "604",
+          "n_atoms": 6,
+          "chem_name": "ETHYL DIHYDROGEN PHOSPHATE",
+          "formula": "2(C2 H7 O4 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -7.23,
+            -41.843,
+            27.253
+          ],
+          "extent": [
+            1.19,
+            2.2,
+            4.38
+          ]
+        },
+        {
+          "comp_id": "EFS",
+          "chain": "B",
+          "res_seq": "605",
+          "n_atoms": 6,
+          "chem_name": "ETHYL DIHYDROGEN PHOSPHATE",
+          "formula": "2(C2 H7 O4 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            4.981,
+            -58.712,
+            -22.03
+          ],
+          "extent": [
+            2.34,
+            2.33,
+            4.2
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "7RB5",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "ROOM TEMPERATURE STRUCTURE OF HACHE IN COMPLEX WITH SUBSTRATE ANALOG 4K-TMA",
+      "rcsb_url": "https://www.rcsb.org/structure/7RB5",
+      "ligand_detail": [
+        {
+          "comp_id": "NWA",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 10,
+          "chem_name": "4,4-DIHYDROXY-N,N,N-TRIMETHYLPENTAN-1-AMINIUM",
+          "formula": "C8 H20 N O2 1+",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            7.397,
+            37.844,
+            5.339
+          ],
+          "extent": [
+            3.58,
+            5.74,
+            4.69
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "8DT2",
+      "resolution_A": 2.8,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "X-RAY STRUCTURE OF HUMAN ACETYLCHOLINESTERASE INHIBITED BY PARAOXON (POX-HACHE)",
+      "rcsb_url": "https://www.rcsb.org/structure/8DT2",
+      "ligand_detail": [
+        {
+          "comp_id": "DEP",
+          "chain": "A",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -33.255,
+            -11.987,
+            26.427
+          ],
+          "extent": [
+            4.04,
+            2.66,
+            3.5
+          ]
+        },
+        {
+          "comp_id": "DEP",
+          "chain": "B",
+          "res_seq": "601",
+          "n_atoms": 8,
+          "chem_name": "DIETHYL PHOSPHONATE",
+          "formula": "2(C4 H11 O3 P)",
+          "looks_like_additive": false,
+          "additive_reason": "",
+          "center": [
+            -26.864,
+            -23.022,
+            60.569
+          ],
+          "extent": [
+            4.59,
+            1.86,
+            3.96
+          ]
+        }
+      ],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "1F8U",
+      "resolution_A": 2.9,
+      "organisms": "DENDROASPIS ANGUSTICEPS; HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 1,
+      "wild_type_guess": false,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF MUTANT E202Q OF HUMAN ACETYLCHOLINESTERASE COMPLEXED WITH GREEN MAMBA VENOM PEPTIDE FASCICULIN-II",
+      "rcsb_url": "https://www.rcsb.org/structure/1F8U",
+      "ligand_detail": [],
+      "mutation_records": [
+        "1F8U GLN A 202 UNP P22303 GLU 233 ENGINEERED MUTATION"
+      ]
+    },
+    {
+      "pdb_id": "4PQE",
+      "resolution_A": 2.9,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "CRYSTAL STRUCTURE OF HUMAN ACETYLCHOLINESTERASE",
+      "rcsb_url": "https://www.rcsb.org/structure/4PQE",
+      "ligand_detail": [],
+      "mutation_records": []
+    },
+    {
+      "pdb_id": "3LII",
+      "resolution_A": 3.2,
+      "organisms": "HOMO SAPIENS",
+      "is_human": true,
+      "n_mutation_records": 0,
+      "wild_type_guess": true,
+      "n_ligand_candidates": 0,
+      "top_ligand": "",
+      "top_ligand_chain": "",
+      "top_ligand_atoms": 0,
+      "top_ligand_center": "",
+      "top_ligand_name": "",
+      "all_ligands": "",
+      "excluded_additives": "",
+      "title": "RECOMBINANT HUMAN ACETYLCHOLINESTERASE",
+      "rcsb_url": "https://www.rcsb.org/structure/3LII",
+      "ligand_detail": [],
+      "mutation_records": []
+    }
+  ],
+  "next_step": "구조 하나를 고른 뒤 공결정 리간드를 분리하고, 그 center 를 GNINA 탐색 상자의 기준으로 쓴다 (자료 17장)."
+}

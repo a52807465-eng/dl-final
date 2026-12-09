@@ -1,0 +1,5 @@
+step,count,delta,note
+입력(3단계 통과),25263,,admet.csv
+SMILES 확보,25263,,원본 조회
+활성 예측 성공,25263,,chemprop D-MPNN
+예측 pIC50 >= 6.0 유지,4150,-21113,활성 임계값

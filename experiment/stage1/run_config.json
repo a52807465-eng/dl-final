@@ -1,0 +1,11 @@
+{
+  "input": "/Users/haneul/dl-final/data/chembl_37_id_smiles.txt",
+  "실행시각": "2026-12-03 13:22:27",
+  "표본_규칙": "sha256(ID) 정규화 점수 < 1.0",
+  "Ro5_허용_위반수": 1,
+  "Ro5_기준": "MW<=500, Crippen logP<=5, HBD<=5, HBA<=10",
+  "골격_정의": "Bemis-Murcko (RDKit MurckoScaffoldSmiles)",
+  "골격당_대표_수": 3,
+  "대표_선택_규칙": "골격 그룹 내 Ro5 위반 수 적은 순 -> ID 사전순",
+  "고리없음_처리": "<acyclic> 한 그룹으로 유지"
+}

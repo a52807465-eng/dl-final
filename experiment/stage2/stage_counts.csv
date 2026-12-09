@@ -1,0 +1,5 @@
+step,count,delta,note
+입력 후보(1단계 최종),1160408,,stage1/candidates_final.csv
+골격 대표만 사용,1160408,,is_representative == False 제외
+특성 6개 계산 성공,1160408,,RDKit 파싱·특성 계산 실패 제외
+예측 logS >= -4.0 유지,325419,-834989,용해도 회귀 MLP(32·16)

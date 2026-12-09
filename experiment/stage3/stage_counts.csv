@@ -1,0 +1,5 @@
+step,count,delta,note
+입력(2단계 통과),325419,,candidates_stage2.csv
+SMILES 확보,325419,,원본에서 조회
+ADMET 예측 성공,325419,,ADMET-AI 앙상블
+ADMET 규칙 통과,25263,-300156,BBB_Martins>=0.5 · HIA_Hou>=0.5 · hERG<0.5 · DILI<0.5 · AMES<0.5

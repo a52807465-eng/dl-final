@@ -1,0 +1,52 @@
+{
+  "stage": "5 · 도킹 대상 선정 (자료 8·10·17장)",
+  "started_utc": "2026-12-09T12:25:14.745276+00:00",
+  "elapsed_sec": 0.5,
+  "input_file": "/Users/haneul/dl-final/experiment/stage4/candidates_stage4.csv",
+  "input_sha256": "388557dedf917148d7c4fc35c63d13b82da7ba211c01103477263a01c806cfb3",
+  "scaffold_source": "/Users/haneul/dl-final/experiment/stage1/candidates_final.csv",
+  "scaffold_note": "골격은 1단계에서 계산한 값을 그대로 사용 (정의 일관)",
+  "selection_rules": [
+    {
+      "order": 1,
+      "rule": "예측 pIC50 >= 7.0",
+      "reason": "활성 모델 MAE 0.7 을 감안해 경계에서 충분히 떨어진 후보만 남긴다"
+    },
+    {
+      "order": 2,
+      "rule": "골격 그룹당 대표 1개 (예측값 높은 순 → ID 사전순)",
+      "reason": "한 계열에 후보가 몰리지 않게 한다 (자료 8장)"
+    },
+    {
+      "order": 3,
+      "rule": "예측값 높은 순 → ID 사전순 상위 100개",
+      "reason": "GNINA 도킹 계산량 한계 (분자당 수십 초)"
+    }
+  ],
+  "excluded_training_molecules": false,
+  "counts": {
+    "selected_for_docking": 100,
+    "dropped_below_threshold": 3696,
+    "dropped_scaffold_duplicate": 25,
+    "dropped_rank_cap": 329
+  },
+  "n_input": 4150,
+  "n_selected": 100,
+  "n_unique_scaffolds_selected": 100,
+  "selected_pred_pic50": {
+    "min": 7.5797,
+    "median": 7.9378,
+    "max": 11.3635
+  },
+  "selected_in_training_set": 0,
+  "verification": {
+    "status_sum_equals_input": true,
+    "problems": []
+  },
+  "limits": "예측 pIC50 은 실험 결합력이 아니다. 이 100개가 AChE 에 결합하거나 안전하다는 결론은 도킹·실험 없이 낼 수 없다.",
+  "outputs": {
+    "docking_set": "/Users/haneul/dl-final/experiment/stage5/docking_set.csv",
+    "selection_all": "/Users/haneul/dl-final/experiment/stage5/selection.csv"
+  },
+  "random_seed": "사용하지 않음 (정렬 기준만으로 결정)"
+}

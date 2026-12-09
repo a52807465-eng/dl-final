@@ -1,0 +1,5 @@
+status,count,비율(%)
+dropped_scaffold_redundant,1341631,46.298
+selected,1160408,40.044
+dropped_ro5,395765,13.657
+invalid_smiles,15,0.001

@@ -1,0 +1,8 @@
+status,verdict,count
+kept_soluble,keep,325419
+dropped_insoluble,drop,834989
+skipped_not_representative,drop,0
+error_missing_smiles,fail,0
+error_parse,fail,0
+error_descriptor,fail,0
+TOTAL,,1160408

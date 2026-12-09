@@ -1,0 +1,92 @@
+{
+  "stage": "3 · ADMET 분류 판정 (자료 13장 ③)",
+  "started_utc": "2026-12-09T09:09:06.426713+00:00",
+  "elapsed_sec": 9869.7,
+  "input_ids_file": "/Users/haneul/dl-final/experiment/stage2/candidates_stage2.csv",
+  "input_ids_sha256": "6703fac0b0b38deb6074ce811f7bc6149c285db3a5ce5e62e92047fe31ec976c",
+  "smiles_source": "/Users/haneul/dl-final/experiment/stage1/candidates_final.csv",
+  "limit_applied": null,
+  "resumed": false,
+  "decision_rules": [
+    {
+      "endpoint": "BBB_Martins",
+      "operator": ">=",
+      "threshold": 0.5,
+      "positive_means": "양성 = 혈액뇌장벽 투과 (중추신경계 타깃이라 필요)"
+    },
+    {
+      "endpoint": "HIA_Hou",
+      "operator": ">=",
+      "threshold": 0.5,
+      "positive_means": "양성 = 사람 장 흡수됨 (경구 투여 전제)"
+    },
+    {
+      "endpoint": "hERG",
+      "operator": "<",
+      "threshold": 0.5,
+      "positive_means": "양성 = hERG 차단 (심독성 위험)"
+    },
+    {
+      "endpoint": "DILI",
+      "operator": "<",
+      "threshold": 0.5,
+      "positive_means": "양성 = 약물유발 간손상"
+    },
+    {
+      "endpoint": "AMES",
+      "operator": "<",
+      "threshold": 0.5,
+      "positive_means": "양성 = 돌연변이원성"
+    }
+  ],
+  "rule_order_note": "규칙은 위 순서대로 평가하고 처음 걸린 규칙을 failed_rule 로 기록한다.",
+  "counts": {
+    "input": 325419,
+    "smiles_missing": 0,
+    "predicted": 325419,
+    "kept": 25263,
+    "dropped": 300156,
+    "errors": 0
+  },
+  "status_counts_cumulative": {
+    "dropped_admet": 300156,
+    "kept_admet": 25263
+  },
+  "status_counts_this_run": {
+    "dropped_admet": 300156,
+    "kept_admet": 25263
+  },
+  "counts_basis": "단계별 수·status 집계는 admet.csv 의 고유 ID 전체 기준(이어서 실행해도 동일)",
+  "dropped_by_rule": {
+    "BBB_Martins>=0.5": 46500,
+    "hERG<0.5": 115459,
+    "AMES<0.5": 9280,
+    "DILI<0.5": 128058,
+    "HIA_Hou>=0.5": 859
+  },
+  "verification": {
+    "unique_ids_in_output": 325419,
+    "status_sum_equals_input": true,
+    "duplicate_rows_in_output": 0,
+    "ids_missing_from_output": 0,
+    "problems": []
+  },
+  "omp_workaround": {
+    "KMP_DUPLICATE_LIB_OK": "TRUE",
+    "OMP_NUM_THREADS": "7",
+    "reason": "macOS conda 환경의 libomp 중복 초기화(OMP Error #15) 회피",
+    "risk": "공식 문서상 unsafe. --jobs 1 과 --jobs N 의 admet.csv 가 같은지 비교해 확인할 것"
+  },
+  "runtime": {
+    "jobs_torch_threads": 7,
+    "batch_size": 2000,
+    "molecules_per_sec": 32.98,
+    "platform": "macOS-15.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.10"
+  },
+  "model_card_file": "/Users/haneul/dl-final/experiment/stage3/model_card_admet.json",
+  "outputs": {
+    "admet_csv": "/Users/haneul/dl-final/experiment/stage3/admet.csv"
+  },
+  "scale_note": "13장: 다른 척도의 값은 더하지 않는다. logS·pIC50·ADMET 확률을 하나로 합치지 않고 순차 필터로 적용했다."
+}
