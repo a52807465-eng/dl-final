@@ -1,0 +1,66 @@
+docker run --rm --name dock-main-CHEMBL1988027 --platform linux/amd64 -v /Users/haneul/dl-final/experiment/stage6:/work gnina/gnina gnina -r /work/receptor/receptor_4EY7_A.pdb -l /work/ligands/CHEMBL1988027.sdf -o /work/poses/main/CHEMBL1988027_out.sdf.gz --center_x -14.108 --center_y -43.833 --center_z 27.67 --size_x 21.341 --size_y 13.279 --size_z 18.355 --seed 2047804577 --cpu 1 --exhaustiveness 8 --num_modes 9
+attempts: [{"extra": [], "returncode": 0}]
+
+=== stdout ===
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.6.0
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.3.3 master:6fe1ce2   Built Jun 30 2026.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+WARNING: No GPU detected. CNN scoring will be slow.
+Recommend running with single model (--cnn fast)
+or without cnn scoring (--cnn_scoring=none).
+
+Commandline: gnina -r /work/receptor/receptor_4EY7_A.pdb -l /work/ligands/CHEMBL1988027.sdf -o /work/poses/main/CHEMBL1988027_out.sdf.gz --center_x -14.108 --center_y -43.833 --center_z 27.67 --size_x 21.341 --size_y 13.279 --size_z 18.355 --seed 2047804577 --cpu 1 --exhaustiveness 8 --num_modes 9
+Using random seed: 2047804577
+
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+CHEMBL1988027 | pose 0 | initial pose not within box
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1       -8.87       -0.15       0.7743      5.871
+    2       -9.05       -0.09       0.7328      5.687
+    3       -8.77       -0.24       0.6710      5.883
+    4       -8.02       -0.12       0.6588      5.721
+    5       -8.16       -0.21       0.6448      5.587
+    6       -8.35       -0.33       0.6114      5.822
+    7       -7.84        0.68       0.6013      5.770
+    8       -8.58       -0.18       0.5927      5.768
+    9       -9.05        0.30       0.5879      5.986
+
+=== stderr ===
+==============================
+*** Open Babel Warning  in PerceiveBondOrders
+  Failed to kekulize aromatic bonds in OBMol::PerceiveBondOrders
+

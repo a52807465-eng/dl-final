@@ -1,0 +1,3 @@
+title,workers,n_input,n_docked,n_failed,wall_clock_sec,per_ligand_sec_median,max_container_memory_mib,max_concurrent_containers,id_set_ok,no_duplicate_ids,exit_code
+직렬 · 1작업자,1,12,12,0,431.5,31.5,401.9,1,True,True,0
+병렬 · 2작업자,2,12,12,0,250.7,32.8,751.9,2,True,True,0

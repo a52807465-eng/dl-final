@@ -1,0 +1,2 @@
+id,status,affinity_kcal_mol,cnn_pose_score,cnn_affinity,n_modes,pose_rank,seed,elapsed_sec,worker,exit_code,pose_file,log_file,error
+E20_A,docked,-12.2,0.9725,7.344,9,1,42,49.1,1,0,poses/redock/E20_A_out.sdf.gz,logs/redock/E20_A.log,

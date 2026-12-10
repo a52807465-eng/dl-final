@@ -1,0 +1,219 @@
+{
+  "stage": "6 · 병렬화 적용 판단 (자료 19·20장)",
+  "started_utc": "2026-12-10T09:24:46.562084+00:00",
+  "n_candidates": 12,
+  "candidate_ids": [
+    "CHEMBL106787",
+    "CHEMBL108943",
+    "CHEMBL1178822",
+    "CHEMBL1186482",
+    "CHEMBL1201936",
+    "CHEMBL120557",
+    "CHEMBL1276291",
+    "CHEMBL1321141",
+    "CHEMBL1361429",
+    "CHEMBL1375692",
+    "CHEMBL1393067",
+    "CHEMBL1407615"
+  ],
+  "selection_rule": "prep_status.csv 의 prepared 를 ID 사전순 정렬 후 앞에서부터 (난수 없음)",
+  "fixed_across_runs": [
+    "수용체",
+    "포켓·탐색 상자",
+    "exhaustiveness·num_modes",
+    "후보별 시드(etkdg_seed)",
+    "컨테이너당 CPU"
+  ],
+  "runs": [
+    {
+      "workers": 1,
+      "title": "직렬 · 1작업자",
+      "exit_code": 0,
+      "wall_clock_sec": 431.5,
+      "n_input": 12,
+      "n_docked": 12,
+      "n_failed": 0,
+      "failed_ids": [],
+      "gnina_wall_clock_sec": 429.1,
+      "max_container_memory_mib": 401.9,
+      "max_concurrent_containers": 1,
+      "per_ligand_sec_median": 31.5,
+      "worker_ids": [
+        "1"
+      ],
+      "worker_split": {
+        "1": [
+          "CHEMBL106787",
+          "CHEMBL108943",
+          "CHEMBL1178822",
+          "CHEMBL1186482",
+          "CHEMBL1201936",
+          "CHEMBL120557",
+          "CHEMBL1276291",
+          "CHEMBL1321141",
+          "CHEMBL1361429",
+          "CHEMBL1375692",
+          "CHEMBL1393067",
+          "CHEMBL1407615"
+        ]
+      },
+      "id_set_ok": true,
+      "no_duplicate_ids": true
+    },
+    {
+      "workers": 2,
+      "title": "병렬 · 2작업자",
+      "exit_code": 0,
+      "wall_clock_sec": 250.7,
+      "n_input": 12,
+      "n_docked": 12,
+      "n_failed": 0,
+      "failed_ids": [],
+      "gnina_wall_clock_sec": 248.3,
+      "max_container_memory_mib": 751.9,
+      "max_concurrent_containers": 2,
+      "per_ligand_sec_median": 32.8,
+      "worker_ids": [
+        "1",
+        "2"
+      ],
+      "worker_split": {
+        "1": [
+          "CHEMBL106787",
+          "CHEMBL1178822",
+          "CHEMBL1201936",
+          "CHEMBL1276291",
+          "CHEMBL1361429",
+          "CHEMBL1393067"
+        ],
+        "2": [
+          "CHEMBL108943",
+          "CHEMBL1186482",
+          "CHEMBL120557",
+          "CHEMBL1321141",
+          "CHEMBL1375692",
+          "CHEMBL1407615"
+        ]
+      },
+      "id_set_ok": true,
+      "no_duplicate_ids": true
+    }
+  ],
+  "speedup_serial_over_parallel": 1.72,
+  "agreement": {
+    "compared_labels": [
+      "bench_serial",
+      "bench_parallel2"
+    ],
+    "n_compared": 12,
+    "tolerance_kcal_mol": 0.1,
+    "max_affinity_diff": 0.0,
+    "worst_id": "CHEMBL106787",
+    "ids_over_tolerance": [],
+    "within_tolerance": true,
+    "per_id": [
+      {
+        "id": "CHEMBL106787",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -9.32,
+        "affinity_bench_parallel2": -9.32
+      },
+      {
+        "id": "CHEMBL108943",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.66,
+        "affinity_bench_parallel2": -8.66
+      },
+      {
+        "id": "CHEMBL1178822",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -5.17,
+        "affinity_bench_parallel2": -5.17
+      },
+      {
+        "id": "CHEMBL1186482",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.07,
+        "affinity_bench_parallel2": -8.07
+      },
+      {
+        "id": "CHEMBL1201936",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.18,
+        "affinity_bench_parallel2": -8.18
+      },
+      {
+        "id": "CHEMBL120557",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.17,
+        "affinity_bench_parallel2": -8.17
+      },
+      {
+        "id": "CHEMBL1276291",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.35,
+        "affinity_bench_parallel2": -8.35
+      },
+      {
+        "id": "CHEMBL1321141",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -6.15,
+        "affinity_bench_parallel2": -6.15
+      },
+      {
+        "id": "CHEMBL1361429",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.04,
+        "affinity_bench_parallel2": -8.04
+      },
+      {
+        "id": "CHEMBL1375692",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -6.96,
+        "affinity_bench_parallel2": -6.96
+      },
+      {
+        "id": "CHEMBL1393067",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -8.49,
+        "affinity_bench_parallel2": -8.49
+      },
+      {
+        "id": "CHEMBL1407615",
+        "affinity_diff": 0.0,
+        "cnn_diff": 0.0,
+        "affinity_bench_serial": -7.31,
+        "affinity_bench_parallel2": -7.31
+      }
+    ]
+  },
+  "pass_conditions": {
+    "input_equals_success_plus_failure": true,
+    "no_duplicates": true,
+    "predictions_within_tolerance": true
+  },
+  "verification": {
+    "problems": []
+  },
+  "notes": [
+    "이상적인 2작업자 가속은 2배지만, 준비·파일 저장·자원 경쟁 때문에 실제로는 더 걸린다.",
+    "GPU 가 이미 바쁘면 작업자를 늘리지 말고 배치 크기를 조정한다 (자료 20장).",
+    "Apple Silicon 에서는 amd64 GNINA 가 에뮬레이션으로 돌아 CPU 경쟁이 가속을 크게 깎는다.",
+    "속도만 빨라진 것은 성공이 아니다. ID 집합과 예측값이 먼저 맞아야 한다."
+  ],
+  "outputs": {
+    "summary": "/Users/haneul/dl-final/experiment/stage6/bench/summary.csv",
+    "ids_file": "/Users/haneul/dl-final/experiment/stage6/bench/ids_12.txt"
+  }
+}

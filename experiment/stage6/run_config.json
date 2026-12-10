@@ -1,0 +1,127 @@
+{
+  "stage": "6 · 도킹 준비 (자료 17장)",
+  "started_utc": "2026-12-10T09:15:34.961727+00:00",
+  "elapsed_sec": 1.6,
+  "inputs": {
+    "pdb": "/Users/haneul/dl-final/experiment/structures/raw/4EY7.pdb",
+    "pdb_sha256": "6bca2109d7b512a576458c3261e597bb5159e8fb43162c5b6c88df71f9fcdbd2",
+    "docking_set": "/Users/haneul/dl-final/experiment/stage5/docking_set.csv",
+    "docking_set_sha256": "5e1b358f78b9bfc01ab82d573084390b3e993a20ef5efd62e649730efebb64cc"
+  },
+  "receptor": {
+    "file": "/Users/haneul/dl-final/experiment/stage6/receptor/receptor_4EY7_A.pdb",
+    "chain": "A",
+    "n_atoms": 4130,
+    "n_residues": 530,
+    "removed": [
+      "공결정 리간드(E20)",
+      "물(HOH)",
+      "당사슬(NAG·FUC)",
+      "완충액·동결보호제(EDO·NO3)",
+      "사슬 B·C·D",
+      "altloc A 이외"
+    ],
+    "hydrogens": "추가하지 않음 (GNINA 가 OpenBabel 로 자체 처리) · 한계로 기록",
+    "pocket_residues_checked": [
+      "TYR72",
+      "ASP74",
+      "TRP86",
+      "GLY120",
+      "GLY121",
+      "TYR124",
+      "GLU202",
+      "SER203",
+      "TRP286",
+      "SER293",
+      "VAL294",
+      "PHE295",
+      "ARG296",
+      "PHE297",
+      "TYR337",
+      "PHE338",
+      "TYR341",
+      "HIS447",
+      "GLY448"
+    ],
+    "pocket_residues_missing": []
+  },
+  "reference_ligand": {
+    "file": "/Users/haneul/dl-final/experiment/stage6/receptor/ligand_E20_A.pdb",
+    "resname": "E20",
+    "chem_name": "도네페질 (1-benzyl-4-[(5,6-dimethoxy-1-indanon-2-yl)methyl]piperidine)",
+    "n_atoms": 28,
+    "use": "17장 재도킹 검증 + 탐색 상자 기준"
+  },
+  "box": {
+    "center": {
+      "x": -14.108,
+      "y": -43.833,
+      "z": 27.67
+    },
+    "size": {
+      "x": 21.341,
+      "y": 13.279,
+      "z": 18.355
+    },
+    "padding_angstrom": 8.0,
+    "basis": "E20(도네페질) 사슬 A 의 실제 결합 좌표",
+    "bbox_center": [
+      -13.988,
+      -43.906,
+      27.108
+    ],
+    "matches_recorded_values": true
+  },
+  "ligand_prep": {
+    "salt_handling": "여러 조각 SMILES 는 가장 무거운 조각만 남겼다 (무거운 순 → 분자량 → SMILES 사전순). 제거한 조각은 prep_status.csv 의 salt_removed 에 기록.",
+    "n_salt_stripped": 12,
+    "salt_stripped_ids": [
+      "CHEMBL1201936",
+      "CHEMBL1321141",
+      "CHEMBL1393067",
+      "CHEMBL1516156",
+      "CHEMBL1700229",
+      "CHEMBL2041537",
+      "CHEMBL2041549",
+      "CHEMBL2041550",
+      "CHEMBL2041552",
+      "CHEMBL2079808",
+      "CHEMBL3286970",
+      "CHEMBL541378"
+    ],
+    "embedding": "RDKit ETKDGv3",
+    "optimization": "MMFF94 (maxIts=500)",
+    "seed_rule": "sha256(\"<ID>|<scaffold>\") 앞 8자리 → int → mod (2^31-1)",
+    "protonation": "SMILES 그대로 사용 · pH 7.4 양성자화 상태를 따로 조정하지 않았다 (한계)",
+    "tautomers": "표준화하지 않음 (한계)",
+    "conformers_per_molecule": 1,
+    "output_dir": "/Users/haneul/dl-final/experiment/stage6/ligands",
+    "filename_rule": "<후보 ID>.sdf (19·20장 병렬 합치기를 위해 파일명에 ID)"
+  },
+  "counts": {
+    "prepared": 100,
+    "failed_parse": 0,
+    "failed_embed": 0,
+    "failed_optimize": 0,
+    "failed_write": 0
+  },
+  "n_input": 100,
+  "n_prepared": 100,
+  "n_sdf_on_disk": 100,
+  "verification": {
+    "status_sum_equals_input": true,
+    "problems": []
+  },
+  "versions": {
+    "python": "3.14.10",
+    "rdkit": "2026.09.2",
+    "pandas": "3.1.1"
+  },
+  "limits": "3D 좌표는 계산값이고 결정 구조가 아니다. 염을 제거하면 중성/이온 상태가 원 배포 형태와 달라질 수 있다.  수소·양성자화·토토머를 조정하지 않았으므로 도킹 점수의 절대값은 비교 기준으로만 쓴다.",
+  "outputs": {
+    "receptor": "/Users/haneul/dl-final/experiment/stage6/receptor/receptor_4EY7_A.pdb",
+    "reference_ligand": "/Users/haneul/dl-final/experiment/stage6/receptor/ligand_E20_A.pdb",
+    "ligand_dir": "/Users/haneul/dl-final/experiment/stage6/ligands",
+    "prep_status": "/Users/haneul/dl-final/experiment/stage6/prep_status.csv"
+  }
+}

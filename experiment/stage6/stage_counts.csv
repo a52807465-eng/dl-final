@@ -1,0 +1,4 @@
+step,count,delta,note
+입력(5단계 도킹 대상),100,,docking_set.csv
+염·공형성체 제거,12,,가장 무거운 조각만 남김 (후보 수는 줄지 않음)
+3D 좌표·SDF 생성 성공,100,0,ETKDGv3 + MMFF · ID별 1파일

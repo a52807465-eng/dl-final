@@ -1,0 +1,82 @@
+{
+  "stage": "6 · 도킹 결과 분석과 최종 후보 선정 (자료 18·24·29장)",
+  "generated_utc": "2026-12-10T10:44:35.398592+00:00",
+  "n_docking_targets": 100,
+  "n_docked": 100,
+  "n_failed": 0,
+  "failed_ids": [],
+  "baseline_e20": {
+    "id": "E20_A",
+    "affinity": -12.2,
+    "cnn_pose_score": 0.9725,
+    "redock_rmsd_angstrom": 0.247,
+    "note": "공결정 리간드 E20(도네페질)을 같은 조건으로 재도킹한 값"
+  },
+  "distribution": {
+    "affinity_kcal_mol": {
+      "min": -10.82,
+      "median": -7.69,
+      "max": -3.59
+    },
+    "cnn_pose_score": {
+      "min": 0.3009,
+      "median": 0.84615,
+      "max": 0.9792
+    },
+    "pred_pic50": {
+      "min": 7.5797,
+      "median": 7.93775,
+      "max": 11.3635
+    }
+  },
+  "vs_baseline": {
+    "n_better_affinity_than_e20": 0,
+    "n_better_cnn_than_e20": 1,
+    "ids_better_cnn_than_e20": [
+      "CHEMBL2046806"
+    ]
+  },
+  "rank_correlation": {
+    "affinity_vs_cnn_pose": 0.349,
+    "pred_pic50_vs_affinity": -0.103,
+    "pred_pic50_vs_cnn_pose": -0.411,
+    "note": "선호 방향을 맞춘 뒤의 스피어만. +1 이면 두 지표가 같은 순서, 0 이면 무관, 음수면 서로 반대 방향."
+  },
+  "final_selection_rule": {
+    "rule": "affinity 순위(낮을수록 1위) + CNN pose score 순위(높을수록 1위) 의 합이 작은 순 → 동점이면 affinity 낮은 순 → ID 사전순",
+    "reason": "두 지표는 방향과 의미가 다르다(자료 18장). 한쪽만 쓰면 다른 쪽이 나쁜 후보가 상위로 올라오므로 두 순위의 합으로 합의를 본다.",
+    "top_n": 10,
+    "top_ids": [
+      "CHEMBL4543454",
+      "CHEMBL3465039",
+      "CHEMBL4996283",
+      "CHEMBL1408522",
+      "CHEMBL2046806",
+      "CHEMBL1393067",
+      "CHEMBL1491794",
+      "CHEMBL4949277",
+      "CHEMBL5006762",
+      "CHEMBL1276291"
+    ]
+  },
+  "limits": [
+    "affinity 와 CNN pose score 는 실험 결합력이 아니다. 순위를 매기는 용도로만 썼다.",
+    "도킹은 단일 수용체 구조(4EY7 사슬 A)의 고정 자세를 쓴다. 단백질 유연성·물 분자·이온화 상태는 반영하지 않았다.",
+    "후보는 분자당 1개의 3D 좌표(ETKDG+MMFF)에서 출발했다. 여러 conformer 를 쓰면 점수가 달라질 수 있다.",
+    "예측 pIC50 과 도킹 점수의 순위상관이 낮거나 음수라면, 두 모델 중 하나가 적용 범위 밖의 후보를 상위로 올렸을 가능성을 함께 보고해야 한다.",
+    "최종 후보는 실험 검증 대상 목록일 뿐, 활성·안전성이 확인된 것이 아니다."
+  ],
+  "verification": {
+    "problems": []
+  },
+  "outputs": {
+    "merged": "/Users/haneul/dl-final/experiment/stage6/analysis/merged.csv",
+    "top_candidates": "/Users/haneul/dl-final/experiment/stage6/analysis/top_candidates.csv",
+    "figures": {
+      "scatter_affinity_cnn.png": "/Users/haneul/dl-final/experiment/stage6/analysis/scatter_affinity_cnn.png",
+      "scatter_pic50_cnn.png": "/Users/haneul/dl-final/experiment/stage6/analysis/scatter_pic50_cnn.png",
+      "hist_affinity.png": "/Users/haneul/dl-final/experiment/stage6/analysis/hist_affinity.png",
+      "top_structures.png": "/Users/haneul/dl-final/experiment/stage6/analysis/top_structures.png"
+    }
+  }
+}

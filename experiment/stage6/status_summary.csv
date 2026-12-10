@@ -1,0 +1,7 @@
+status,count
+prepared,100
+failed_parse,0
+failed_embed,0
+failed_optimize,0
+failed_write,0
+TOTAL,100

@@ -1,0 +1,11 @@
+final_rank,id,rank_sum,rank_affinity,rank_cnn_pose,affinity_kcal_mol,cnn_pose_score,cnn_affinity,pred_pic50,better_than_e20_affinity,better_than_e20_cnn,salt_removed,scaffold,smiles_docked,elapsed_sec,pose_file
+1,CHEMBL4543454,13.5,6.5,7.0,-9.1,0.9359,5.697,7.6202,False,False,,O=C(c1ccc(CN2CCCC2)cc1)N1CCOCC1,O=C(c1ccc(CN2CCCC2)cc1)N1CCOCC1,35.3,poses/main/CHEMBL4543454_out.sdf.gz
+2,CHEMBL3465039,20.0,11.0,9.0,-8.83,0.9318,5.135,7.9611,False,False,,O=C(C1CCC1)N1CCCCC1,CNC(=O)C1CCCN(C(=O)C2CCC2)C1,34.2,poses/main/CHEMBL3465039_out.sdf.gz
+3,CHEMBL4996283,20.5,6.5,14.0,-9.1,0.9155,5.823,8.0977,False,False,,O=C(c1ccc(OC2CCC2)cc1)N1CCCCC1,O=C(c1ccc(OC2CCC2)cc1)N1CCCCC1,33.7,poses/main/CHEMBL4996283_out.sdf.gz
+4,CHEMBL1408522,20.5,17.0,3.5,-8.46,0.9455,5.401,7.6684,False,False,,O=C1CCC=C1Cc1ccccc1,C[N+](C)(C)[C@@H](C1=CCCC1=O)c1ccccc1,34.5,poses/main/CHEMBL1408522_out.sdf.gz
+5,CHEMBL2046806,22.0,21.0,1.0,-8.32,0.9792,5.987,8.14,False,True,,c1ccc(OCC2CCCC2)cc1,CNC(=O)Oc1ccccc1OCC1CCCC1,39.5,poses/main/CHEMBL2046806_out.sdf.gz
+6,CHEMBL1393067,28.0,15.0,13.0,-8.49,0.9192,6.323,8.1122,False,False,O=C(O)C(=O)O,O=C(c1ccccc1)N1CCN(C2CC3CCC2C3)CC1,O=C(c1ccccc1)N1CCN(C2CC3CCC2C3)CC1,28.5,poses/main/CHEMBL1393067_out.sdf.gz
+7,CHEMBL1491794,35.0,8.0,27.0,-9.03,0.8869,5.313,8.309,False,False,,O=S(=O)(N1CCCCC1)N1CCCCC1,CC1CCN(S(=O)(=O)N2CCC(C(=O)O)CC2)CC1,37.3,poses/main/CHEMBL1491794_out.sdf.gz
+8,CHEMBL4949277,35.0,9.0,26.0,-8.95,0.8873,4.827,7.6722,False,False,,O=C(C1CCOC1)N1CCC2(CCOC2)C1,CC1(C(=O)N2CCC3(CCOC3)C2)CCOC1,33.3,poses/main/CHEMBL4949277_out.sdf.gz
+9,CHEMBL5006762,36.5,30.5,6.0,-8.14,0.9363,6.02,7.8609,False,False,,O=C(C(=O)N1CCC1C1CC1)N1CCCCC1,CC1CCN(C(=O)C(=O)N2CC(C)(C)[C@@H]2C2CC2)CC1,38.3,poses/main/CHEMBL5006762_out.sdf.gz
+10,CHEMBL1276291,38.0,20.0,18.0,-8.35,0.9076,4.937,7.673,False,False,,O=C(c1ccccc1)N1CCCCC1,COCc1cccc(C(=O)N2CCCCC2)c1,34.0,poses/main/CHEMBL1276291_out.sdf.gz

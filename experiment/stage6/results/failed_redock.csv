@@ -1,0 +1,1 @@
+id,status,affinity_kcal_mol,cnn_pose_score,cnn_affinity,n_modes,pose_rank,seed,elapsed_sec,worker,exit_code,pose_file,log_file,error

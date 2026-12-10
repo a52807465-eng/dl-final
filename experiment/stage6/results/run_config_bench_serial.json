@@ -1,0 +1,94 @@
+{
+  "stage": "6 · GNINA 도킹 (18장 본 도킹)",
+  "label": "bench_serial",
+  "started_utc": "2026-12-10T09:24:47.269943+00:00",
+  "elapsed_total_sec": 429.1,
+  "n_input": 12,
+  "n_docked": 12,
+  "n_failed": 0,
+  "failed_ids": [],
+  "workers": 1,
+  "worker_files": {
+    "1": {
+      "file": "results/bench_serial/worker_1.csv",
+      "n": 12
+    }
+  },
+  "worker_split_rule": "입력 ID 목록을 작업자 수로 번갈아 나눈다 (겹침 0)",
+  "merge_rule": "worker 별 CSV → ID 로 합치기 → 입력 ID 집합과 대조 (자료 19장)",
+  "representative_pose_rule": "CNN pose score 최대 → 동점이면 affinity 최소",
+  "score_direction": {
+    "affinity_kcal_mol": "낮을수록 선호",
+    "cnn_pose_score": "높을수록 선호 (0~1)"
+  },
+  "receptor": "receptor/receptor_4EY7_A.pdb",
+  "box": {
+    "center": {
+      "x": -14.108,
+      "y": -43.833,
+      "z": 27.67
+    },
+    "size": {
+      "x": 21.341,
+      "y": 13.279,
+      "z": 18.355
+    },
+    "padding_angstrom": 8.0,
+    "basis": "E20(도네페질) 사슬 A 의 실제 결합 좌표",
+    "bbox_center": [
+      -13.988,
+      -43.906,
+      27.108
+    ],
+    "matches_recorded_values": true
+  },
+  "gnina": {
+    "image": "gnina/gnina",
+    "version": [
+      "==========",
+      "== CUDA ==",
+      "=========="
+    ],
+    "exhaustiveness": 8,
+    "num_modes": 9,
+    "cpu_per_container": 1,
+    "extra_args": [],
+    "platform_flag": "linux/amd64",
+    "timeout_sec_per_ligand": 1800
+  },
+  "seed_rule": "후보별 etkdg_seed (prep 이 sha256 에서 유도한 값) 를 gnina --seed 로 그대로 사용. 같은 후보는 직렬·병렬에서 같은 시드.",
+  "timing": {
+    "per_ligand_sec_min": 27.8,
+    "per_ligand_sec_median": 31.5,
+    "per_ligand_sec_max": 67.4,
+    "wall_clock_sec": 429.1
+  },
+  "memory": {
+    "docker_stats_available": true,
+    "samples": 99,
+    "max_container_memory_bytes": 421422694,
+    "max_container_memory_mib": 401.9,
+    "max_concurrent_containers": 1,
+    "note": "docker stats 표본값이다. 표본 주기보다 짧은 최고점은 놓칠 수 있다."
+  },
+  "counts": {
+    "docked": 12
+  },
+  "score_summary": {
+    "affinity_min": -9.32,
+    "affinity_median": -8.07,
+    "cnn_pose_max": 0.9192
+  },
+  "redock": null,
+  "verification": {
+    "input_equals_success_plus_failure": true,
+    "problems": []
+  },
+  "limits": "affinity 와 CNN pose score 는 실험 결합력이 아니다. 자세 하나가 맞았다는 것은 그 후보가 결합한다는 뜻이 아니다.",
+  "outputs": {
+    "merged_results": "/Users/haneul/dl-final/experiment/stage6/results/docking_bench_serial.csv",
+    "failed": "/Users/haneul/dl-final/experiment/stage6/results/failed_bench_serial.csv",
+    "poses": "poses/bench_serial/<ID>_out.sdf.gz",
+    "logs": "logs/bench_serial/<ID>.log"
+  }
+}

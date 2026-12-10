@@ -1,0 +1,13 @@
+id,status,affinity_kcal_mol,cnn_pose_score,cnn_affinity,n_modes,pose_rank,seed,elapsed_sec,worker,exit_code,pose_file,log_file,error
+CHEMBL106787,docked,-9.32,0.736,5.459,9,1,886576676,28.3,1,0,poses/bench_serial/CHEMBL106787_out.sdf.gz,logs/bench_serial/CHEMBL106787.log,
+CHEMBL108943,docked,-8.66,0.8849,5.335,9,1,969527017,33.9,1,0,poses/bench_serial/CHEMBL108943_out.sdf.gz,logs/bench_serial/CHEMBL108943.log,
+CHEMBL1178822,docked,-5.17,0.7467,5.88,9,1,386450820,30.7,1,0,poses/bench_serial/CHEMBL1178822_out.sdf.gz,logs/bench_serial/CHEMBL1178822.log,
+CHEMBL1186482,docked,-8.07,0.7849,5.51,9,1,217782028,30.4,1,0,poses/bench_serial/CHEMBL1186482_out.sdf.gz,logs/bench_serial/CHEMBL1186482.log,
+CHEMBL1201936,docked,-8.18,0.884,5.144,9,1,1670071604,37.8,1,0,poses/bench_serial/CHEMBL1201936_out.sdf.gz,logs/bench_serial/CHEMBL1201936.log,
+CHEMBL120557,docked,-8.17,0.8614,6.344,9,1,1371286951,67.4,1,0,poses/bench_serial/CHEMBL120557_out.sdf.gz,logs/bench_serial/CHEMBL120557.log,
+CHEMBL1276291,docked,-8.35,0.9076,4.937,9,1,706326757,32.9,1,0,poses/bench_serial/CHEMBL1276291_out.sdf.gz,logs/bench_serial/CHEMBL1276291.log,
+CHEMBL1321141,docked,-6.15,0.8688,4.669,9,1,1124613145,30.8,1,0,poses/bench_serial/CHEMBL1321141_out.sdf.gz,logs/bench_serial/CHEMBL1321141.log,
+CHEMBL1361429,docked,-8.04,0.8808,5.91,9,1,1316458532,31.5,1,0,poses/bench_serial/CHEMBL1361429_out.sdf.gz,logs/bench_serial/CHEMBL1361429.log,
+CHEMBL1375692,docked,-6.96,0.9078,6.143,9,1,245724532,48.0,1,0,poses/bench_serial/CHEMBL1375692_out.sdf.gz,logs/bench_serial/CHEMBL1375692.log,
+CHEMBL1393067,docked,-8.49,0.9192,6.323,9,1,500489204,27.8,1,0,poses/bench_serial/CHEMBL1393067_out.sdf.gz,logs/bench_serial/CHEMBL1393067.log,
+CHEMBL1407615,docked,-7.31,0.8094,5.134,9,1,1064204290,29.7,1,0,poses/bench_serial/CHEMBL1407615_out.sdf.gz,logs/bench_serial/CHEMBL1407615.log,

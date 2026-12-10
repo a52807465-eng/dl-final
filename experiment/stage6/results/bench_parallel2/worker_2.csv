@@ -1,0 +1,7 @@
+id,status,affinity_kcal_mol,cnn_pose_score,cnn_affinity,n_modes,pose_rank,seed,elapsed_sec,worker,exit_code,pose_file,log_file,error
+CHEMBL108943,docked,-8.66,0.8849,5.335,9,1,969527017,35.2,2,0,poses/bench_parallel2/CHEMBL108943_out.sdf.gz,logs/bench_parallel2/CHEMBL108943.log,
+CHEMBL1186482,docked,-8.07,0.7849,5.51,9,1,217782028,31.2,2,0,poses/bench_parallel2/CHEMBL1186482_out.sdf.gz,logs/bench_parallel2/CHEMBL1186482.log,
+CHEMBL120557,docked,-8.17,0.8614,6.344,9,1,1371286951,70.4,2,0,poses/bench_parallel2/CHEMBL120557_out.sdf.gz,logs/bench_parallel2/CHEMBL120557.log,
+CHEMBL1321141,docked,-6.15,0.8688,4.669,9,1,1124613145,32.2,2,0,poses/bench_parallel2/CHEMBL1321141_out.sdf.gz,logs/bench_parallel2/CHEMBL1321141.log,
+CHEMBL1375692,docked,-6.96,0.9078,6.143,9,1,245724532,49.4,2,0,poses/bench_parallel2/CHEMBL1375692_out.sdf.gz,logs/bench_parallel2/CHEMBL1375692.log,
+CHEMBL1407615,docked,-7.31,0.8094,5.134,9,1,1064204290,29.8,2,0,poses/bench_parallel2/CHEMBL1407615_out.sdf.gz,logs/bench_parallel2/CHEMBL1407615.log,
