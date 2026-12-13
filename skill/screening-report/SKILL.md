@@ -221,3 +221,17 @@ Get-FileHash experiment\stage1\stage_counts.csv -Algorithm SHA256
 11pt 로 설정하고, 본문 단락에 다른 크기를 쓰지 않는다.
 표 안의 글자와 그림 캡션은 더 작아도 되지만 본문은 11pt 를 지킨다.
 생성 후 실제 적용됐는지 확인하고, 안 됐으면 보고서를 내보내지 말고 알린다.
+
+## 10. 구조 그림 (자료 11장)
+
+4절 그림 목록에 다음을 추가한다.
+- `experiment/stage6/analysis/top6_scaffold.png` — 상위 6개 후보의 구조,
+  scaffold 부분을 강조. 결과 해석 절에 넣고, 캡션에 강조 부분이
+  Bemis–Murcko scaffold 임을 한 줄로 밝힌다.
+  생성 스크립트: `experiment/stage6/analysis/draw_candidate_structures.py`
+
+## 11. S0b 를 적을 때 (혼동 주의)
+
+`stage1/stage_counts.csv` 의 `S0b` 는 **SMILES 파싱 성공 수**다.
+파싱 실패 수는 `입력 전체(S0) − S0b` 로 계산한 값이다.
+두 수를 바꿔 적지 않는다. 각각 어느 쪽인지 문장에 명시한다.
