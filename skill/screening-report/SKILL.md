@@ -360,3 +360,36 @@ AUPRC, CNN pose score 등)은 **소수 넷째 자리로 반올림해** 적는다
 `report/change_log.md` 의 과거 수치(예: 당시 필터링 개수)는 현재 단계별
 수 표와 다르면 인용하지 않는다. 꼭 인용해야 하면 "당시 중간 집계값이며
 현재 표의 수와 다르다" 를 같은 문장에 붙인다.
+
+## 20. 그림은 실제로 삽입한다 (캡션만 쓰지 않는다)
+
+4절과 10절에 나열된 그림 파일 6개를 DOCX 에 **이미지로 삽입**한다.
+캡션 문장만 쓰고 그림을 넣지 않으면 실패다.
+
+넣어야 할 그림:
+- `experiment/stage6/analysis/scatter_affinity_cnn.png`
+- `experiment/stage6/analysis/scatter_pic50_cnn.png`
+- `experiment/stage6/analysis/hist_affinity.png`
+- `experiment/stage6/analysis/top_structures.png`
+- `experiment/stage6/analysis/top6_scaffold.png`
+- `experiment/stage6/bench/parallel_elapsed.png`
+
+저장한 뒤 DOCX 안에 들어간 이미지 개수를 세어 6개인지 확인한다.
+(`unzip -l report/final.docx | grep -c media/` 로 확인 가능)
+6개가 아니면 보고서를 완성했다고 보고하지 말고, 몇 개가 들어갔는지 알린다.
+
+## 21. 본문 글꼴
+
+본문은 한국어다. 라틴 문자 전용 글꼴(Calibri, Times New Roman 등)을
+본문 글꼴로 지정하지 않는다. 본문 글꼴은 `맑은 고딕`(Malgun Gothic)으로
+지정한다. Windows 와 macOS 의 Word 양쪽에 있는 글꼴이다.
+동아시아 글꼴 설정도 같은 글꼴로 맞춘다. 크기는 11pt 를 유지한다.
+
+## 22. 저장 후 자가 점검
+
+보고서를 저장한 뒤 아래를 세어 보고한다. 하나라도 어긋나면 완성이라고
+말하지 않는다.
+- DOCX 안의 이미지 개수 = 6
+- 본문 단락 글꼴 = 맑은 고딕 11pt
+- 부록 근거 파일 표 = 3열
+- 쪽수 = 20 이하
