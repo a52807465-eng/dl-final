@@ -285,24 +285,6 @@ Get-FileHash experiment\stage1\stage_counts.csv -Algorithm SHA256
   `experiment/structures/opentargets_grin1.json` 이 있으면 같은 형식으로
   점수와 근거 유형을 적고, 없으면 "Open Targets 근거 미수집" 이라고 쓴다.
 
-두 후보를 왜 그 둘로 골랐는지, 그리고 왜 AChE 로 진행했는지를 한 문단으로
-적는다. 근거는 `report/GRIN1_structure_selection.md` 를 읽어 쓴다.
-
-GluN1 결과는 빼지 않는다. 필수 조건(참조 약물 공결정 + X-ray)을 동시에
-만족하는 구조가 없어 "조건 충족 구조 없음" 으로 판정했다는 사실과,
-near-miss 구조 비교를 요약한다. 조건을 완화해 억지로 고르지 않은 것이
-기준 설계가 작동한 증거임을 한 줄로 밝힌다. 파일에 없는 내용은 쓰지 않는다.
-
-## 15. 후보 단백질 2개 (자료 6장)
-
-2절에 후보 단백질을 두 개 모두 적는다. 하나만 적으면 미완성이다.
-
-- 후보 1: 아세틸콜린에스터라제 (AChE / ACHE, UniProt P22303, ChEMBL220).
-  선정 근거와 Open Targets 자료는 14절을 따른다.
-- 후보 2: NMDA 수용체 GluN1 서브유닛 (GRIN1, UniProt Q05586).
-  `experiment/structures/opentargets_grin1.json` 이 있으면 같은 형식으로
-  점수와 근거 유형을 적고, 없으면 "Open Targets 근거 미수집" 이라고 쓴다.
-
 두 후보의 `Alzheimer disease` globalScore 를 나란히 표로 제시한다.
 점수가 더 높은 쪽으로 진행하지 않았다면 그 이유를 반드시 밝힌다.
 어느 쪽이 높은지는 두 JSON 을 읽어 판단한다. 외워서 쓰지 않는다.
