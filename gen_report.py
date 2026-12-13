@@ -324,7 +324,7 @@ add_table(
 para()
 para("근거는 각 단계의 run_config.json과 model_card이다. 용해도 MLP의 모델은 stage2/model_solubility.joblib, 활성 모델 체크포인트는 stage4/model_activity.ckpt에 있다. 두 예측 모델의 판정 검토 시 MAE만큼의 오차를 전제로 임계값을 읽어야 한다.", size=11)
 para()
-para("ADMET-AI의 endpoint별 성능과 판정 규칙이다. 모델 카드 file의 decision_endpoints를 그대로 옮겼다.", size=11)
+para("ADMET-AI의 endpoint별 성능과 판정 규칙이다. 출처는 stage3/model_card_admet.json의 decision_endpoints다.", size=11)
 para()
 
 admet_endpoints = [
@@ -367,12 +367,12 @@ add_table(
             "RDKit 규칙 필터 (1단계, Ro5·골격 대표)",
             "elapsed_sec 없음 → 미확보 (stage1/run_config.json)",
             "2,897,819 (stage1/stage_counts.csv)",
-            "입력 전량에 매우 cheap한 분자 특성 필터만 적용해 빠르게 양을 줄인다. 분자당 비용이 작고 예측 모델을 쓰지 않는다.",
+            "입력 전량에 매우 값싼 분자 특성 필터만 적용해 빠르게 양을 줄인다. 분자당 비용이 작고 예측 모델을 쓰지 않는다.",
         ],
         [
             "용해도 MLP (32·16) (2단계)",
             "elapsed_sec = 80.2초 (stage2/run_config.json) / runtime 항목에 molecules_per_sec 없음",
-            "1,160,408 (same 파일 counts.input)",
+            "1,160,408 (같은 파일 counts.input)",
             "1,160,408개에 대해 80.2초만에 끝난다. 분자당 수 µs 수준으로 전 단계 대비 매우 싸다. 용해도가 낮은 화합물을 먼저 제거해 이후 예측 단계 입력을 크게 줄인다.",
         ],
         [
@@ -411,7 +411,7 @@ para(
     size=11,
 )
 para()
-para("이 파이프라인은 ‘싼 모델에서 비싼 모델 순서’로만 읽히지 않는다. 분자당 비용으로 보면 ADMET-AI(32.98 분자/초)가 chemprop D-MPNN 예측(3,032.57 분자/초)보다 훨씬 느리다. 즉 단계 순서가 분자당 비용의 단조 증가가 아니다. 순서는 단계마다 입력 개수를 줄여 총비용을 낮추는 데 두었다. ADMET-AI를 먼저 적용해 325,419개에서 25,263개로 개수를 줄인 뒤, 타깃 특이 활성 모델(chemprop)과 도킹을 적용했다. 이 역전에서는 그 이상의 설계 의도를 덧붙이지 않으며, ‘범용 ADMET 필터로 개수를 먼저 줄인 뒤 타깃 특이 활성 모델을 적용했다’는 사실만 쓴다.", size=11)
+para("이 파이프라인은 ‘싼 모델에서 비싼 모델 순서’로만 읽히지 않는다. 분자당 비용으로 보면 ADMET-AI(32.98 분자/초)가 chemprop D-MPNN 예측(3,032.57 분자/초)보다 훨씬 느리다. 즉 단계 순서가 분자당 비용의 단조 증가가 아니다. 순서는 단계마다 입력 개수를 줄여 총비용을 낮추는 데 두었다. ADMET-AI를 먼저 적용해 325,419개에서 25,263개로 개수를 줄인 뒤, 타깃 특이 활성 모델(chemprop)과 도킹을 적용했다. 이 역전은 ‘범용 ADMET 필터로 개수를 먼저 줄인 뒤 타깃 특이 활성 모델을 적용했다’는 사실만 보여준다.", size=11)
 
 # ========== 6. 도킹 ==========
 para("6. 도킹", size=11, bold=True)
@@ -465,7 +465,7 @@ para("가속은 1.72배로 이상적 2배 대비 86%다. 준비·파일 저장·
 # ========== 8. 결과 해석과 최종 후보 ==========
 para("8. 결과 해석과 최종 후보", size=11, bold=True)
 para()
-para("도킹 결과 분포(summary.json의 distribution). 값 영역이므로 파일 자릿수를 그대로 쓴다.", size=11)
+para("도킹 결과 분포(summary.json의 distribution):", size=11)
 
 add_table(
     ["지표", "최소", "중앙값", "최대"],
@@ -492,6 +492,7 @@ add_table(
 )
 para()
 para("최종 후보는 summary.json의 선정 규칙을 그대로 적용했다. 친화도 순위(낮을수록 1위)와 CNN pose score 순위(높을수록 1위)의 합이 작은 순으로 10개를 뽑고, 동점이면 affinity 낮은 순, 그래도 동점이면 ID 사전순으로 정했다. 두 지표는 방향과 의미가 다르므로 한쪽만 쓰면 다른 쪽이 나쁜 후보가 상위로 올라온다. 그래서 두 순위의 합으로 합의를 봤다.", size=11)
+para("이 선정 규칙은 결과가 이렇게 나왔다는 사실만 제시한다.", size=11)
 para()
 para("도네페질(E20)보다 affinity가 낮은(더 강한) 후보는 0개였고, CNN pose score가 더 높은 후보는 CHEMBL2046806 한 개뿐이었다. 최종 후보 10개는 모두 도네페질보다 점수가 약하다. 이는 후보 목록이 결합력 1위가 아니라 여러 지표를 함께 고려한 순위 상위군이라는 뜻이다.", size=11)
 para()
@@ -563,18 +564,18 @@ para()
 # ========== 10. 한계 ==========
 para("10. 한계", size=11, bold=True)
 para()
-para("다음 한계를 그대로 보고한다.", size=11)
+para("한계는 다음과 같다.", size=11)
 para()
 para("• 도킹 점수(affinity, CNN pose score)는 실험 결합력이 아니다. 순위용으로만 썼다.", size=11)
 para("• 재도킹 RMSD 0.247 Å은 자세를 재현했다는 뜻이지, 후보가 결합한다는 뜻이 아니다.", size=11)
 para("• 단일 수용체 구조(4EY7 사슬 A)의 고정 자세를 썼다. 단백질 유연성·물 분자·이온화 상태는 반영하지 않았다.", size=11)
 para("• 후보마다 3D 좌표 1개(ETKDG+MMFF)에서 출발했다.", size=11)
 para("• 염 제거로 일부 후보의 전하 상태가 원 배포 형태와 다르다.", size=11)
-para("• 예측 pIC50과 도킹 점수의 순위상관이 −0.411로 음수다. 활성 모델이 적용 범위 밖에서 외삽했을 가능성을 함께 쓴다. 분자량이 작고 포켓을 채우지 못하는 후보(큐반/프리즈만 계열 등)가 활성 모델에서 높게 예측되고 도킹에서는 낮게 나오는 패턴이 보인다.", size=11)
+para("• 예측 pIC50과 도킹 점수의 순위상관이 −0.411로 음수다. 활성 모델이 적용 범위 밖에서 외삽했을 가능성이 있다. 분자량이 작고 포켓을 채우지 못하는 후보(큐반/프리즈만 계열 등)가 활성 모델에서 높게 예측되고 도킹에서는 낮게 나오는 패턴이 보인다.", size=11)
 para("• 최종 후보는 실험 검증 대상 목록일 뿐이다. 효능·안전성이 확인된 것이 아니다.", size=11)
 para("• Open Targets 근거는 임상 선례와 문헌에 한정되며, 만발성 알츠하이머병 하위 용어로 좁히면 연관 점수가 매우 낮다(0.0085). 유전 근거는 없다.", size=11)
 para("• 수소·양성자화·토토머를 조정하지 않았으므로 도킹 점수의 절대값은 비교 기준으로만 쓴다.", size=11)
-para("• 표·그림·한계 문장 때문에 본문 분량이 목표(15~16쪽)보다 늘어날 수 있다. 늘어나면 어느 표와 그림이 늘었는지 함께 보고한다.", size=11)
+para("• 이 보고서는 기술(description)이며 설계 의도를 서술하지 않는다.", size=11)
 
 # 그림 삽입 (여기서는 4·6·7·8절 뒤에 배치하지 않고 흐름상 앞에 몰지 않고 적당히 배치)
 # 그림 6개:
@@ -585,7 +586,7 @@ add_image(EXP / "stage6/analysis/scatter_pic50_cnn.png",
 add_image(EXP / "stage6/analysis/hist_affinity.png",
           "그림 3. 100개 후보의 affinity 분포. 대부분의 값이 −10에서 −4 kcal/mol 사이에 분포한다.")
 add_image(EXP / "stage6/analysis/top_structures.png",
-          "그림 4. 도킹 상위 8개 후보의 2D 구조. 표로 넘기지 않고 일부는 그림으로 제시한다.")
+          "그림 4. 도킹 상위 8개 후보의 2D 구조다.")
 add_image(EXP / "stage6/analysis/top6_scaffold.png",
           "그림 5. 최종 후보 상위 6개의 구조. 강조 부분은 Bemis–Murcko scaffold다. 같은 scaffold 계열인지 여부를 함께 볼 수 있다.")
 add_image(EXP / "stage6/bench/parallel_elapsed.png",
