@@ -327,8 +327,11 @@ PDF 변환은 형식 변환일 뿐이며 본문을 손으로 고치는 것이 �
 20쪽 안에만 들어가면 되므로, 아래 항목은 줄이거나 생략하지 않는다.
 각 항목은 괄호 안 파일에서 읽어 적는다.
 
-- ADMET 모델의 endpoint 별 임계값과 성능(AUROC·AUPRC·학습 크기)을 표로.
-  (`experiment/stage3/run_config.json`, `experiment/stage3/train_report.json`)
+- ADMET 모델의 endpoint 별 임계값과 성능을 표로 적는다. 자료는
+  `experiment/stage3/model_card_admet.json` 의 `decision_endpoints` 에 있다.
+  각 항목의 `endpoint`, `rule`, `positive_means`, `AUROC`, `AUPRC`,
+  `training_set_size` 를 읽어 다섯 endpoint 를 모두 적는다.
+  임계값은 `experiment/stage3/run_config.json` 의 `decision_rules` 를 쓴다.
   세 모델 중 하나의 성능 근거만 빠지면 모델 비교가 성립하지 않는다.
 - 도킹 결과 분포: affinity·CNN pose score·예측 pIC50 의 최소·중앙값·최대.
   (`experiment/stage6/analysis/summary.json` 의 `distribution`)
@@ -343,3 +346,17 @@ PDF 변환은 형식 변환일 뿐이며 본문을 손으로 고치는 것이 �
 SHA-256 앞 12자. 열을 줄이면 0-1 형식을 지키지 못한 것이다.
 
 분량이 모자라면 서술 문단을 줄이고 표는 남긴다.
+
+## 19. 숫자 표기 자릿수
+
+0~1 사이의 점수·확률(Open Targets globalScore, 근거 유형 점수, AUROC,
+AUPRC, CNN pose score 등)은 **소수 넷째 자리로 반올림해** 적는다.
+예: 0.6343084084388831 → 0.6343. 처음 나올 때 "소수 넷째 자리로
+반올림" 이라고 한 번 밝힌다. 원본 전체 자릿수는 적지 않는다.
+
+그 밖의 수치(화합물 수, 경과시간, affinity, RMSD, 해상도, R-free 등)는
+파일에 적힌 자릿수를 그대로 쓴다. 임의로 반올림하지 않는다.
+
+`report/change_log.md` 의 과거 수치(예: 당시 필터링 개수)는 현재 단계별
+수 표와 다르면 인용하지 않는다. 꼭 인용해야 하면 "당시 중간 집계값이며
+현재 표의 수와 다르다" 를 같은 문장에 붙인다.
