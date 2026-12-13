@@ -541,3 +541,43 @@ AUPRC, CNN pose score 등)은 **소수 넷째 자리로 반올림해** 적는다
 24절의 목표 분량 12~13쪽을 15~16쪽으로 정정한다. 18절 보존 수치와 표·그림을
 유지하면서 12~13쪽에 담을 수 없음을 측정으로 확인했다. 상한 20쪽은 그대로다.
 PDF 가 18쪽을 넘으면 저장은 하되, 어느 표와 그림이 늘었는지 함께 보고한다.
+
+## 32. 생성과 점검 경로 단일화 (재현성)
+
+보고서 생성기는 저장소에 하나만 둔다: `gen_report.py`. 자가 점검은
+`check_report.py` 로 한다. 세션마다 새 생성기를 만들지 않는다. 고칠 일이
+있으면 기존 `gen_report.py` 를 고친다.
+
+- 스크립트에 절대경로를 쓰지 않는다. 저장소 루트는
+  `Path(__file__).resolve().parent` 로 구한다. `/Users/<사용자>/...` 가
+  스크립트에 들어가면 다른 사람이 clone 해서 돌릴 수 없다.
+- 재현 절차는 두 줄이어야 한다: `python3 gen_report.py` 로 생성,
+  `python3 check_report.py` 로 점검. 부록 재현 방법에도 이 두 줄을 적는다.
+- `check_report.py` 가 종료 코드 1 로 끝나면 보고서를 완성했다고 보고하지
+  않는다. 어긋난 항목을 그대로 보고한다.
+
+## 33. CSV 는 열 이름으로 읽는다 (열 밀림 방지)
+
+결과 CSV 를 위치 인덱스로 읽지 않는다. 헤더를 읽어 열 이름으로 접근한다
+(`csv.DictReader` 등). 열이 하나 밀리면 숫자 자리에 `False` 같은 값이
+들어가고 0절 검산에서도 걸리지 않는다.
+
+`analysis/top_candidates.csv` 의 열 이름 순서는 다음과 같다. `pred_pic50`
+바로 뒤가 `better_than_e20_affinity` 이므로 특히 주의한다.
+
+    final_rank, id, rank_sum, rank_affinity, rank_cnn_pose,
+    affinity_kcal_mol, cnn_pose_score, cnn_affinity, pred_pic50,
+    better_than_e20_affinity, better_than_e20_cnn, salt_removed,
+    scaffold, smiles_docked, elapsed_sec
+
+최종 후보 표는 여섯 열로 만든다(30절의 6열 상한). affinity 순위와 CNN 순위를
+따로 두지 말고 `rank_sum` 한 열로 적는다. 선정 규칙이 두 순위의 합이므로
+`rank_sum` 이 규칙과 직접 대응한다.
+
+열 구성: 순위 · ID · 순위 합 · affinity (kcal/mol) · CNN pose score · 예측 pIC50
+
+- `final_rank` → 순위, `rank_sum` → 순위 합, `pred_pic50` → 예측 pIC50.
+- `better_than_e20_affinity` · `better_than_e20_cnn` 같은 불리언 열을 숫자
+  열에 넣지 않는다. 도네페질과의 비교는 6절 본문 문장으로 적는다.
+- 숫자 자릿수는 파일 그대로 쓴다(19절). 예측 pIC50 은 0~1 범위가 아니므로
+  넷째 자리 반올림 대상이 아니다.

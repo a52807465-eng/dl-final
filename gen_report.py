@@ -11,7 +11,7 @@ from docx.enum.section import WD_SECTION
 from docx.oxml.ns import qn
 from docx.oxml import OxmlElement
 
-ROOT = Path("/Users/haneul/dl-final")
+ROOT = Path(__file__).resolve().parent
 EXP = ROOT / "experiment"
 RPT = ROOT / "report"
 
