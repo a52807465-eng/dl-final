@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AChE 가상 스크리닝 기말 보고서 생성 — SKILL.md 규칙을 그대로 수행한다."""
 
-import hashlib, json, os
+import csv, hashlib, json, os
 from pathlib import Path
 
 from docx import Document
@@ -24,6 +24,10 @@ def read_csv_rows(p):
     with open(p, encoding="utf-8") as f:
         lines = [l.rstrip("\n") for l in f if l.strip()]
     return lines
+
+def read_csv_dicts(p):
+    with open(p, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 def sha12(p):
     h = hashlib.sha256(p.read_bytes()).hexdigest()
@@ -70,12 +74,16 @@ def status_val(rows, name):
 prepared = status_val(status_csv, "prepared")
 total_status = status_val(status_csv, "TOTAL")
 
-docking_csv = read_csv_rows(EXP / "stage6/results/docking_main.csv")
-docked = sum(1 for r in docking_csv[1:] if r.split(",")[1].strip() == "docked")
-failed = sum(1 for r in docking_csv[1:] if r.split(",")[1].strip() == "failed")
+docking_csv = read_csv_dicts(EXP / "stage6/results/docking_main.csv")
+docked = sum(1 for r in docking_csv if r["status"] == "docked")
+failed = sum(1 for r in docking_csv if r["status"] == "failed")
 
-top_csv = read_csv_rows(EXP / "stage6/analysis/top_candidates.csv")
-top_ids = [r.split(",")[1].strip() for r in top_csv[1:4]]
+def read_csv_dicts(p):
+    with open(p, encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+top_csv = read_csv_dicts(EXP / "stage6/analysis/top_candidates.csv")
+top_ids = [r["id"] for r in top_csv[:3]]
 
 # 병렬화 / 재도킹
 bench = read_json(EXP / "stage6/bench/bench_report.json")
@@ -590,21 +598,19 @@ para("A. 최종 후보 10개", size=11, bold=True)
 para()
 
 top_rows = []
-for line in top_csv[1:]:
-    c = line.split(",")
+for r in top_csv:
     top_rows.append([
-        c[0],                 # 순위
-        c[1],                 # ID
-        c[3],                 # rank_affinity
-        c[4],                 # rank_cnn_pose
-        c[5],                 # affinity
-        c[6],                 # cnn_pose_score
-        c[9],                 # pred_pic50
+        r["final_rank"],              # 순위
+        r["id"],                      # ID
+        r["rank_sum"],                # rank_sum
+        r["affinity_kcal_mol"],       # affinity (kcal/mol)
+        r["cnn_pose_score"],          # CNN pose score
+        r["pred_pic50"],              # 예측 pIC50
     ])
 add_table(
-    ["순위", "ID", "affinity 순위", "CNN pose score 순위", "affinity (kcal/mol)", "CNN pose score", "예측 pIC50"],
+    ["순위", "ID", "순위 합(rank_sum)", "affinity (kcal/mol)", "CNN pose score", "예측 pIC50"],
     top_rows,
-    widths_mm=[12, 30, 22, 24, 32, 26, 22],
+    widths_mm=[12, 30, 26, 32, 26, 22],
     font_size=8,
 )
 para()
