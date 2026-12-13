@@ -39,6 +39,13 @@ joined = "\n".join(body + cells)
 
 # ---------- 28절: 지시문 유출 ----------
 PATTERNS = [
+    (r"사실만 (쓴다|보여준다|제시한다|적는다)", "메타 서술"),
+    (r"다른 칸에 적었다|한 칸에 섞", "메타 서술"),
+    (r"파일에서 읽은 값", "규칙 문구 유출"),
+    (r"서술 문단 대신", "편집 의도 노출"),
+    (r"이 보고서는 기술|설계 의도를 서술하지 않는다", "보고서 자기언급"),
+    (r"천 단위 쉼표를 붙였다|자릿수를 그대로 쓰고", "표기 규칙 유출"),
+    (r"괄호로 적었다", "편집 의도 노출"),
     (r"그대로 (쓴다|보고한다|옮겼다|적는다)", "쓰기 행위 서술"),
     (r"(함께|사실만) (쓴다|보고한다|적는다)", "쓰기 행위 서술"),
     (r"덧붙이지 않으며", "지시문 어투"),
@@ -80,6 +87,19 @@ for need, label in [("142,345", "직렬 환산초"), ("71,172", "2작업자 환�
     if need not in joined:
         fail.append(f"[29절] {label}({need}) 가 본문에 없다")
 
+# ---------- 한계 절에 보고서 자기언급이 있는지 ----------
+in_lim = False
+for t in body:
+    if re.match(r"^\s*1?0?\s*\.?\s*한계", t) or t.strip().endswith("한계"):
+        in_lim = True
+        continue
+    if in_lim:
+        if re.match(r"^\s*(부록|그림 \d|1?[12]\s*\.)", t):
+            in_lim = False
+            continue
+        if re.search(r"(이 보고서|본문 분량|쪽\)|서술하지 않는다)", t):
+            fail.append(f"[한계 절] 연구의 한계가 아닌 보고서 자기언급: {t[:70]}")
+
 # ---------- 30절: 용지·여백 ----------
 s = doc.sections[0]
 if not (205 <= mm(s.page_width) <= 215 and 292 <= mm(s.page_height) <= 302):
@@ -93,6 +113,19 @@ for attr in ("top_margin", "bottom_margin", "left_margin", "right_margin"):
 for i, t in enumerate(doc.tables):
     if len(t.columns) > 6:
         fail.append(f"[30절] 표 {i} 의 열이 {len(t.columns)}개다 (6 이하)")
+
+# ---------- 36절: 절 번호 ----------
+heads = {t.strip() for t in body}
+need_num = {1: "요약", 2: "질병", 3: "구조", 4: "후보", 5: "예측 모델",
+            6: "도킹", 7: "병렬화", 8: "결과", 9: "실패", 10: "한계", 11: "부록"}
+for n, kw in need_num.items():
+    if not any(re.match(rf"^{n}\.\s*\S", h) and kw in h for h in heads):
+        fail.append(f"[36절] '{n}. …{kw}…' 제목이 없다")
+for letter in "ABCD":
+    if not any(re.match(rf"^{letter}\.\s*\S", h) for h in heads):
+        fail.append(f"[36절] 부록 '{letter}.' 제목이 없다")
+if any(h.startswith("5-4") or h.startswith("5-2") or h.startswith("5-3") for h in heads):
+    fail.append("[36절] 5-1 없이 5-2/5-3/5-4 가 있다 (번호를 다시 매긴다)")
 
 # ---------- 22절: 그림 ----------
 shapes = len(doc.inline_shapes)
