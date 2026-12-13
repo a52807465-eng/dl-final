@@ -254,3 +254,23 @@ Get-FileHash experiment\stage1\stage_counts.csv -Algorithm SHA256
 `experiment/structures/opentargets_ache.json` 을 읽어 연관 점수와 근거
 유형, 근거 URL 을 적는다. 파일이 없으면 보고서를 쓰지 말고
 "Open Targets 근거 미수집" 이라고 알린다. 값을 지어내지 않는다.
+
+## 14. Open Targets 근거를 적는 법
+
+`experiment/structures/opentargets_ache.json` 을 읽고 2절에 다음을 모두 적는다.
+빠뜨리면 보고서를 완성하지 말고 알린다.
+
+- 상위 용어 `Alzheimer disease` 의 globalScore 와, 값이 있는 근거 유형
+  (clinicalPrecedence, europepmc) 의 점수. 파일 값 그대로.
+- 본 과제의 질병인 만발성(late-onset) 알츠하이머병 행의 globalScore 도 함께
+  적고, 상위 용어보다 훨씬 낮다는 점을 숨기지 않는다.
+- 유전 근거(gwasCredibleSets, geneBurden, eva, gene2Phenotype 등)가 모두
+  "No data" 라는 사실을 명시한다.
+- 해석은 이 범위를 넘지 않는다: AChE 선택의 근거는 유전적 연관이 아니라
+  임상 선례와 문헌이며, 이는 질병 원인을 고치는 것이 아닌 증상 완화
+  전략과 일관된다. 그 이상(효능·안전성)을 주장하지 않는다.
+- 조회 출처와 날짜(Open Targets 26.12, 2026-12-13)와 target_url 을 함께 적는다.
+
+10절 한계에 다음을 추가한다.
+- 타깃 선정의 Open Targets 근거는 임상 선례와 문헌에 한정되며, 만발성
+  알츠하이머병 하위 용어로 좁히면 연관 점수가 매우 낮다. 유전 근거는 없다.
