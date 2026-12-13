@@ -321,3 +321,25 @@ PDF 변환은 형식 변환일 뿐이며 본문을 손으로 고치는 것이 �
 링크
 - UniProt 링크는 `https://www.uniprot.org/uniprotkb/<accession>` 형식으로
   통일한다. `rest.uniprot.org` 나 `.txt` 로 끝나는 API 주소를 쓰지 않는다.
+
+## 18. 반드시 남겨야 할 수치 (분량 때문에 빼지 않는다)
+
+20쪽 안에만 들어가면 되므로, 아래 항목은 줄이거나 생략하지 않는다.
+각 항목은 괄호 안 파일에서 읽어 적는다.
+
+- ADMET 모델의 endpoint 별 임계값과 성능(AUROC·AUPRC·학습 크기)을 표로.
+  (`experiment/stage3/run_config.json`, `experiment/stage3/train_report.json`)
+  세 모델 중 하나의 성능 근거만 빠지면 모델 비교가 성립하지 않는다.
+- 도킹 결과 분포: affinity·CNN pose score·예측 pIC50 의 최소·중앙값·최대.
+  (`experiment/stage6/analysis/summary.json` 의 `distribution`)
+- 순위상관 세 개와 각각의 해석 한 줄.
+  (`summary.json` 의 `rank_correlation`)
+- 본 도킹 전체 경과시간과 작업자 수.
+  (`experiment/stage6/results/run_config_main.json`)
+- Open Targets 는 근거 유형 이름과 **점수를 함께** 적는다. 이름만 적지 않는다.
+  late-onset 행의 europepmc 점수와 GRIN1 의 crisprScreen 점수도 포함한다.
+
+부록의 근거 파일 표는 **세 열**을 유지한다: 상대경로 · 읽은 행이나 키 ·
+SHA-256 앞 12자. 열을 줄이면 0-1 형식을 지키지 못한 것이다.
+
+분량이 모자라면 서술 문단을 줄이고 표는 남긴다.
