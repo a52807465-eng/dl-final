@@ -117,12 +117,14 @@ Get-FileHash experiment\stage1\stage_counts.csv -Algorithm SHA256
 - 수치는 파일의 값을 그대로 쓰고 반올림 자릿수를 임의로 바꾸지 않는다.
 - affinity 는 낮을수록, CNN pose score 는 높을수록 선호다. 방향을 섞지 않는다.
   두 값을 더하거나 평균 내지 않는다 (척도가 다르다).
-- **값이 기록에 없거나 깨져 있으면 `미확보`로 쓴다.** 추측·보완하지 않는다.
-  현재 알려진 사례: `run_config_main.json` · `run_config_redock.json` 의
-  `gnina.version` 이 Docker 배너(`== CUDA ==`)로 깨져 있다. 이 경우
-  "GNINA 버전 미확보(원인: Docker 배너 캡처)" 로 적고 이미지 태그
-  (`gnina/gnina`) 와 실행 설정(exhaustiveness 8, num_modes 9)만 쓴다.
-  버전을 다시 받았다면 그 값을 쓴다: `docker run --rm gnina/gnina gnina --version`
+- **값은 파일을 열어 읽고 읽은 그대로 쓴다.** 이 문서에 적힌 상태 설명을
+  근거로 삼지 않는다. 파일은 이미 고쳐졌을 수 있다.
+- GNINA 버전은 `experiment/stage6/results/run_config_main.json` 의
+  `gnina.version` 을 읽어 쓴다. 읽은 값이 `gnina v` 로 시작하는 버전
+  문자열이면 그대로 기재한다. 값이 비어 있거나 `==========` ·
+  `== CUDA ==` 같은 배너 조각일 때만 "미확보(원인: Docker 배너 캡처)" 로
+  적고 이미지 태그와 실행 설정만 쓴다.
+- 그 밖의 값도 같다. 기록에 없으면 `미확보`로 쓰고 추측·보완하지 않는다.
 - **경로는 저장소 루트 기준 상대경로로만 쓴다.** 결과 JSON 여러 개의 `outputs`
   항목에 `/Users/<사용자>/...` 절대경로가 들어 있다. 그 값을 보고서로 옮기지 말고
   상대경로로 바꿔 쓴다. 보고서에 개인 홈 경로·계정명·API 키가 나오면 안 된다.
