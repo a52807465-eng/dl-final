@@ -351,11 +351,11 @@ para()
 
 timing_main = read_json(EXP / "stage6/results/run_config_main.json")["timing"]
 workers_main = read_json(EXP / "stage6/results/run_config_main.json")["workers"]
-per_ligand_median = timing_main["per_ligand_sec_median"]   # 34.3
+median_sec = timing_main["per_ligand_sec_median"]      # 34.3
 wall_clock_main = timing_main["wall_clock_sec"]             # 1807.0
 
 # 도킹 비용 네 값
-serial_sec = 34.3 * 4150          # 142,345.0
+serial_sec = median_sec * 4150    # 142,345.0
 serial_hr = serial_sec / 3600
 parallel_sec = serial_sec / workers_main   # workers=2
 parallel_hr = parallel_sec / 3600
@@ -398,20 +398,24 @@ add_table(
     font_size=8,
 )
 para()
-para("도킹 대상을 4,150개에서 100개로 줄인 판단의 근거는 다음과 같다.", size=11)
+para("도킹 비용 추정과 도킹 대상 선정 근거는 다음과 같다.", size=11)
 para()
 para(
-    f"• 직렬 환산(1작업자 환산): 분자당 중앙값 34.3초 × 4,150개 = {serial_sec:,.0f}초 (약 {serial_hr:.2f}시간). "
+    f"• 직렬 환산(1작업자 환산): 분자당 중앙값 {median_sec}초 × 4,150개 = {serial_sec:,.0f}초 (약 {serial_hr:.2f}시간). "
     f"파일(stage6/results/run_config_main.json)의 timing.per_ligand_sec_median과 stage5/stage_counts.csv의 도킹 대상 직전 입력 4,150개를 써서 계산한 추정치다.\n"
     f"• 병렬 환산({workers_main}작업자): 위 값 ÷ {workers_main} = {parallel_sec:,.1f}초 (약 {parallel_hr:.2f}시간). "
     f"2작업자 기준으로 환산한 추정 시간이다.\n"
     f"• 실측: 100개 wall_clock_sec = {wall_clock_main:,.1f}초 (2작업자 기준, 같은 파일의 elapsed_total_sec과 workers). "
     f"실측값은 100개만 실행한 실제 소요 시간이며, 4,150개 추정치의 병렬 환산값과는 기준이 다르다.\n"
+    f"• 429개 기준 환산({workers_main}작업자): {median_sec}초 × 429개 ÷ {workers_main} = {median_sec * 429 / workers_main:,.0f}초 (약 {median_sec * 429 / workers_main / 3600:.2f}시간). "
+    f"상위 100개 선별이 실제로 적용된 대상은 5단계에서 예측 pIC50 ≥ 7.0 을 통과한 454개를 골격당 대표 1개로 줄인 429개이며(stage5/stage_counts.csv), 4,150개는 그 두 필터 이전의 입력이다.\n"
     f"직렬 환산은 1작업자 기준, 병렬 환산과 실측은 2작업자 기준이다.",
     size=11,
 )
 para()
-para("이 파이프라인은 ‘싼 모델에서 비싼 모델 순서’로만 읽히지 않는다. 분자당 비용으로 보면 ADMET-AI(32.98 분자/초)가 chemprop D-MPNN 예측(3,032.57 분자/초)보다 훨씬 느리다. 즉 단계 순서가 분자당 비용의 단조 증가가 아니다. 순서는 단계마다 입력 개수를 줄여 총비용을 낮추는 데 두었다. ADMET-AI를 먼저 적용해 325,419개에서 25,263개로 개수를 줄인 뒤, 타깃 특이 활성 모델(chemprop)과 도킹을 적용했다. 즉 범용 ADMET 필터로 개수를 먼저 줄인 뒤 타깃 특이 활성 모델을 적용한 구성이다.", size=11)
+para(f"도킹 대상을 100개로 한정한 것은 실행 환경 제약에 따른 것이다. GNINA 이미지가 amd64여서 Apple Silicon에서 에뮬레이션으로 실행되며 GPU를 사용하지 못하고(9절), 분자당 중앙값 {median_sec}초는 총 {wall_clock_main:,.1f}초 구간에서 측정된 값이므로 장시간 연속 실행으로 선형 외삽되지 않는다. 따라서 429개 전량 도킹의 추정 {median_sec * 429 / workers_main / 3600:.2f}시간은 하한이다. 선별 기준은 예측 pIC50 상위순, 동점 시 ID 사전순이다.", size=11)
+para()
+para("이 파이프라인은 ‘싼 모델에서 expensive 모델 순서’로만 읽히지 않는다. 분자당 비용으로 보면 ADMET-AI(32.98 분자/초)가 chemprop D-MPNN 예측(3,032.57 분자/초)보다 훨씬 느리다. 즉 단계 순서가 분자당 비용의 단조 증가가 아니다. 순서는 단계마다 입력 개수를 줄여 총비용을 낮추는 데 두었다. ADMET-AI를 먼저 적용해 325,419개에서 25,263개로 개수를 줄인 뒤, 타깃 특이 활성 모델(chemprop)과 도킹을 적용했다. 즉 범용 ADMET 필터로 개수를 먼저 줄인 뒤 타깃 특이 활성 모델을 적용한 구성이다.", size=11)
 
 # ========== 6. 도킹 ==========
 para("6. 도킹", size=11, bold=True)
@@ -493,6 +497,12 @@ add_table(
 para()
 para("최종 후보는 summary.json의 선정 규칙을 그대로 적용했다. 친화도 순위(낮을수록 1위)와 CNN pose score 순위(높을수록 1위)의 합이 작은 순으로 10개를 뽑고, 동점이면 affinity 낮은 순, 그래도 동점이면 ID 사전순으로 정했다. 두 지표는 방향과 의미가 다르므로 한쪽만 쓰면 다른 쪽이 나쁜 후보가 상위로 올라온다. 그래서 두 순위의 합으로 합의를 봤다.", size=11)
 para()
+para("최종 순위에는 affinity와 CNN pose score 두 지표만 사용하고 예측 pIC50은 포함하지 않았다. 예측 pIC50은 affinity와 ρ = −0.1030, CNN pose score와 ρ = −0.4110으로 두 도킹 지표 모두에 대해 무상관 또는 음의 상관을 보인다. 순위합은 지표들이 대체로 같은 방향을 가리킨다는 전제에서 합의를 구하는 방식이므로, 역방향인 지표를 더하면 합의가 아니라 상쇄가 된다. 따라서 예측 pIC50은 도킹 대상을 선별하는 관문(4단계 pIC50 ≥ 6.0, 5단계 ≥ 7.0 상향 및 상위 100개)으로 사용하고, 도킹 결과가 확보된 뒤의 최종 순위에서는 제외했다.", size=11)
+
+para("예측 pIC50은 SMILES만 입력받아 수용체 구조를 참조하지 않고 산출한 값인 반면, affinity와 CNN pose score는 4EY7 사슬 A의 실제 포켓에 대해 계산한 값이다. 구조 기반 근거가 확보된 단계에서 리간드 기반 예측과 상충할 경우 구조 기반 지표를 우선했다.", size=11)
+
+para("도킹한 100개의 예측 pIC50은 최대 11.3635까지 분포하지만, 최종 후보 10개의 예측 pIC50은 7.6202~8.3090 구간에 있다. 예측 pIC50에서 극단값을 받은 후보들은 도킹 두 지표에서 낮은 순위를 받았고, 예측 pIC50이 최종 순위에 포함되지 않았으므로 그 값으로 순위를 만회하지 못했다.", size=11)
+
 para()
 para("도네페질(E20)보다 affinity가 낮은(더 강한) 후보는 0개였고, CNN pose score가 더 높은 후보는 CHEMBL2046806 한 개뿐이었다. 최종 후보 10개는 모두 도네페질보다 점수가 약하다. 이는 후보 목록이 결합력 1위가 아니라 여러 지표를 함께 고려한 순위 상위군이라는 뜻이다.", size=11)
 para()
@@ -575,6 +585,8 @@ para("• 예측 pIC50과 도킹 점수의 순위상관이 −0.411로 음수다
 para("• 최종 후보는 실험 검증 대상 목록일 뿐이다. 효능·안전성이 확인된 것이 아니다.", size=11)
 para("• Open Targets 근거는 임상 선례와 문헌에 한정되며, 만발성 알츠하이머병 하위 용어로 좁히면 연관 점수가 매우 낮다(0.0085). 유전 근거는 없다.", size=11)
 para("• 수소·양성자화·토토머를 조정하지 않았으므로 도킹 점수의 절대값은 비교 기준으로만 쓴다.", size=11)
+para("• 도킹 대상은 5단계 통과 후보 429개 중 상위 100개이므로, 최종 후보 10개는 429개 전체를 탐색한 결과가 아니다. 선별 기준인 예측 pIC50은 CNN pose score와 ρ = −0.4110의 음의 순위상관을 보이므로, 도킹하지 않은 329개(예측 pIC50 약 7.0~7.58 구간) 중 도킹 점수가 상위에 드는 후보가 있었을 가능성은 배제할 수 없다. 다만 이 음의 상관은 도킹한 100개 안에서 측정된 값이고 과대예측 패턴은 예측값 상위 구간에 집중되어 있으므로, 미도킹 구간으로 이 추세를 외삽할 근거도 없다.", size=11)
+para("• 최종 순위는 affinity와 CNN pose score의 순위합으로 산출했으므로 두 지표의 값 간격 정보는 반영되지 않는다. affinity −9.1인 후보 두 개는 값이 동일하나 순위는 서로 다르게 부여된다.", size=11)
 para()
 
 # 그림 삽입 (여기서는 4·6·7·8절 뒤에 배치하지 않고 흐름상 앞에 몰지 않고 적당히 배치)
